@@ -5,12 +5,20 @@
 #include "Tpp/TppTypes.h"
 #include <map>
 #include <string>
+#include <vector>
 
 #define MAP_MAX_X 7000
 #define MAP_MAX_Y 7000
 #define MAP_MAX_Z 7000
 
+// soldiers further than that are not taken into account when choosing enemy target
+#define TARGET_MAX_DISTANCE 1000.0f
+// another player must be at least that much closer to soldiers to become enemy target
+#define TARGET_SWITCH_MARGIN 5.0f
+
 float calculateDistance(Vector3 v1, Vector3 v2);
+
+int selectTargetPlayer(const std::vector<float> &closestSoldierDistance, int currentTarget, float margin);
 
 bool positionValid(Vector3 v);
 

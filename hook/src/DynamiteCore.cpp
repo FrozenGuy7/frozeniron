@@ -46,9 +46,6 @@ namespace Dynamite {
             return 0;
         }
 
-        auto minDistance = 99999;
-        auto minDistancePlayer = 0;
-
         std::vector<Vector3> playerPositions;
         for (int i = 0; i < GetMemberCount(); i++) {
             auto pos = GetPlayerPosition(i);
@@ -64,6 +61,8 @@ namespace Dynamite {
             }
             playerPositions.push_back(pos);
         }
+
+        std::vector<float> closestSoldierDistance(playerPositions.size(), TARGET_MAX_DISTANCE);
 
         const auto [rangeStart, rangeEnd] = GetTypeRange(GAME_OBJECT_TYPE_SOLDIER2);
         for (int i = rangeStart; i < rangeEnd; i++) {
@@ -93,22 +92,23 @@ namespace Dynamite {
             }
 
             for (int p = 0; p < playerPositions.size(); p++) {
-                const auto ppos = playerPositions[p];
-                const auto distance = static_cast<int>(calculateDistance(ppos, soldierPos));
-                if (distance < minDistance) {
-                    if ((distance > -1000) && (distance < 1000)) {
-                        minDistance = distance;
-                        minDistancePlayer = p;
-                    }
+                const auto distance = calculateDistance(playerPositions[p], soldierPos);
+                if (distance < closestSoldierDistance[p]) {
+                    closestSoldierDistance[p] = distance;
                 }
             }
         }
 
+        const auto target = selectTargetPlayer(closestSoldierDistance, static_cast<int>(offensePlayerID), TARGET_SWITCH_MARGIN);
+
         if (cfg->debug.playerTarget) {
-            spdlog::info("{}, nearest player: {:d}, distance: {:d}", __FUNCTION__, minDistancePlayer, minDistance);
+            for (int p = 0; p < closestSoldierDistance.size(); p++) {
+                spdlog::info("{}, player {:d}, closest soldier distance: {:03.2f}", __FUNCTION__, p, closestSoldierDistance[p]);
+            }
+            spdlog::info("{}, target player: {:d}", __FUNCTION__, target);
         }
 
-        return minDistancePlayer;
+        return target;
     }
 
     Vector3 DynamiteCore::GetPlayerPosition(const int index) {

@@ -4,6 +4,8 @@
 #include "mini/ini.h"
 #include <cstdint>
 #include <string>
+#include <string_view>
+#include <vector>
 
 struct ConfigValidateResult {
     std::string Message;
@@ -44,6 +46,7 @@ class Config {
 
     bool Read(ConfigValidateResult *);
     static bool ValidateKeys(const mINI::INIStructure &, ConfigValidateResult *);
+    static std::vector<uint64_t> ParseSteamIDList(std::string_view list);
     void Log();
 };
 

@@ -53,6 +53,31 @@ bool Config::ValidateKeys(const mINI::INIStructure &ini, ConfigValidateResult *r
     return true;
 }
 
+// entries are "steamID (note)" separated by commas;
+// installer quotes the whole list (`...`, "...") if notes contain ini special characters, users may add spaces after commas
+std::vector<uint64_t> Config::ParseSteamIDList(const std::string_view list) {
+    std::vector<uint64_t> result;
+    for (const auto &entry : std::views::split(list, ',')) {
+        std::string_view e(entry.begin(), entry.end());
+        const auto start = e.find_first_not_of(" \t\"`");
+        if (start == std::string_view::npos) {
+            continue;
+        }
+        e = e.substr(start);
+
+        uint64_t steamID;
+        auto [ptr, ec] = std::from_chars(e.data(), e.data() + e.size(), steamID);
+        if (ec != std::errc()) {
+            spdlog::warn("Invalid steamID list entry, ignoring: {}", e);
+            continue;
+        }
+
+        result.push_back(steamID);
+    }
+
+    return result;
+}
+
 bool Config::Read(ConfigValidateResult *r) {
     mINI::INIFile file("dynamite/dynamite.ini");
     mINI::INIStructure ini;
@@ -98,35 +123,8 @@ bool Config::Read(ConfigValidateResult *r) {
         }
     }
 
-    auto bl = ini.get("Coop").get("Blacklist");
-    for (const auto &entry : std::views::split(bl, ',')) {
-        std::string_view e(entry.begin(), entry.end());
-        size_t space_pos = e.find(' ');
-        if (space_pos != std::string_view::npos) {
-            e = e.substr(0, space_pos);
-        }
-
-        uint64_t steamID;
-        auto [ptr, ec] = std::from_chars(e.begin(), e.end(), steamID);
-        if (ec == std::errc()) {
-            this->blacklist.push_back(steamID);
-        }
-    }
-
-    auto wl = ini.get("Coop").get("Whitelist");
-    for (const auto &entry : std::views::split(wl, ',')) {
-        std::string_view e(entry.begin(), entry.end());
-        size_t space_pos = e.find(' ');
-        if (space_pos != std::string_view::npos) {
-            e = e.substr(0, space_pos);
-        }
-
-        uint64_t steamID;
-        auto [ptr, ec] = std::from_chars(e.begin(), e.end(), steamID);
-        if (ec == std::errc()) {
-            this->whitelist.push_back(steamID);
-        }
-    }
+    this->blacklist = ParseSteamIDList(ini.get("Coop").get("Blacklist"));
+    this->whitelist = ParseSteamIDList(ini.get("Coop").get("Whitelist"));
 
     auto dbg = ini.has("Debug");
     if (dbg) {

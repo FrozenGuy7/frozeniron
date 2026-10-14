@@ -15,6 +15,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/unknown321/fuse/steamid"
 )
 
 func Md5sum(filePath string) ([]byte, error) {
@@ -123,6 +125,11 @@ func GetSteamID(steamID string) (uint64, error) {
 			return 0, fmt.Errorf("unmarshal %s, error %w", steamID, err)
 		}
 
+		// unknown profiles are returned without steamID64
+		if err = steamid.Validate(prof.SteamID64); err != nil {
+			return 0, fmt.Errorf("cannot resolve %s: %w", steamID, err)
+		}
+
 		return prof.SteamID64, nil
 	}
 
@@ -134,12 +141,20 @@ func GetSteamID(steamID string) (uint64, error) {
 			return 0, err
 		}
 
+		if err = steamid.Validate(result); err != nil {
+			return 0, err
+		}
+
 		return result, nil
 	}
 
 	if strings.HasPrefix(steamID, "7") {
 		result, err = strconv.ParseUint(steamID, 10, 64)
 		if err != nil {
+			return 0, err
+		}
+
+		if err = steamid.Validate(result); err != nil {
 			return 0, err
 		}
 

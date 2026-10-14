@@ -186,25 +186,37 @@ func Save(w http.ResponseWriter, r *http.Request) {
 	Config.Coop.Host = r.FormValue("Config.Coop.Host") == "on"
 	if Config.Coop.Host {
 		Config.Coop.Blacklist = make([]string, 0, len(r.Form["Config.Coop.Blacklist.SteamID"]))
+		blacklistNotes := r.Form["Config.Coop.Blacklist.Note"]
 		for i, v := range r.Form["Config.Coop.Blacklist.SteamID"] {
 			v = strings.TrimSpace(v)
+			if v == "" {
+				continue
+			}
+
 			sid, err := util.GetSteamID(v)
 			if err != nil {
-				http.Error(w, fmt.Sprintf("cannot parse whitelist steamID %s: %s", v, err.Error()), http.StatusBadRequest)
+				http.Error(w, fmt.Sprintf("cannot parse blacklist steamID %s: %s", v, err.Error()), http.StatusBadRequest)
 				return
 			}
 
 			ll := config.LimitListEntry{
 				SteamID: sid,
-				Note:    r.Form["Config.Coop.Blacklist.Note"][i],
+			}
+			if i < len(blacklistNotes) {
+				ll.Note = blacklistNotes[i]
 			}
 
 			Config.Coop.Blacklist = append(Config.Coop.Blacklist, ll.String())
 		}
 
 		Config.Coop.Whitelist = make([]string, 0, len(r.Form["Config.Coop.Whitelist.SteamID"]))
+		whitelistNotes := r.Form["Config.Coop.Whitelist.Note"]
 		for i, v := range r.Form["Config.Coop.Whitelist.SteamID"] {
 			v = strings.TrimSpace(v)
+			if v == "" {
+				continue
+			}
+
 			sid, err := util.GetSteamID(v)
 			if err != nil {
 				http.Error(w, fmt.Sprintf("cannot parse whitelist steamID %s: %s", v, err.Error()), http.StatusBadRequest)
@@ -213,7 +225,9 @@ func Save(w http.ResponseWriter, r *http.Request) {
 
 			ll := config.LimitListEntry{
 				SteamID: sid,
-				Note:    r.Form["Config.Coop.Whitelist.Note"][i],
+			}
+			if i < len(whitelistNotes) {
+				ll.Note = whitelistNotes[i]
 			}
 
 			Config.Coop.Whitelist = append(Config.Coop.Whitelist, ll.String())
@@ -237,7 +251,7 @@ func Save(w http.ResponseWriter, r *http.Request) {
 
 	Config.Dynamite.ReloadKey = r.FormValue("Config.Dynamite.ReloadKey")
 	if ok, _ := config.PlayerPadKeys[Config.Dynamite.ReloadKey]; !ok {
-		http.Error(w, "Invalid key "+Config.Dynamite.MasterKey, http.StatusBadRequest)
+		http.Error(w, "Invalid key "+Config.Dynamite.ReloadKey, http.StatusBadRequest)
 		return
 	}
 

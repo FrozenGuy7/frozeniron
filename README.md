@@ -7,11 +7,11 @@ frozeniron continues [dynamite](https://github.com/unknown321/dynamite) by unkno
 The goal is a finished 1.0 with full world synchronization: see the [roadmap](docs/ROADMAP.md).
 
 > [!WARNING]
-> Not playable on the current game version yet. The June 2026 game update (1.0.15.4) broke the mod, and the port is
-> in progress ([#4](https://github.com/FrozenGuy7/frozeniron/issues/4),
-> [#7](https://github.com/FrozenGuy7/frozeniron/issues/7)). Until the first frozeniron release, the last dynamite
-> release ([v0.6.0](https://github.com/unknown321/dynamite/releases/tag/v0.6.0)) works only on a game rolled back to
-> 1.0.15.3.
+> No frozeniron release yet. Development builds support game versions 1.0.15.3 and 1.0.15.4 (the June 2026 update)
+> and detect the version at startup, but haven't been tested in-game on 1.0.15.4 yet
+> ([#4](https://github.com/FrozenGuy7/frozeniron/issues/4)). Both players need the same game version. Until the first
+> frozeniron release, the last dynamite release ([v0.6.0](https://github.com/unknown321/dynamite/releases/tag/v0.6.0))
+> works only on a game rolled back to 1.0.15.3.
 
 [Releases](https://github.com/FrozenGuy7/frozeniron/releases) ·
 [Issues](https://github.com/FrozenGuy7/frozeniron/issues) ·

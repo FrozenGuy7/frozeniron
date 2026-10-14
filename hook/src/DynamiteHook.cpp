@@ -93,7 +93,7 @@ namespace Dynamite {
         if ((g_hook->cfg.whitelist.empty()) && (g_hook->cfg.blacklist.empty())) {
             spdlog::info("{}: Connection accepted", __PRETTY_FUNCTION__);
             SteamUdpSocketImplOnP2PSessionRequest(thisPtr, request);
-            g_hook->dynamiteSyncImpl.packetSeen = 0;
+            g_hook->dynamiteSyncImpl.packetsSeen.Reset();
             return;
         }
 
@@ -113,7 +113,7 @@ namespace Dynamite {
 
             spdlog::info("{}: Connection accepted (whitelist match)", __PRETTY_FUNCTION__);
             SteamUdpSocketImplOnP2PSessionRequest(thisPtr, request);
-            g_hook->dynamiteSyncImpl.packetSeen = 0;
+            g_hook->dynamiteSyncImpl.packetsSeen.Reset();
             return;
         }
 
@@ -124,7 +124,9 @@ namespace Dynamite {
             }
         }
 
+        spdlog::info("{}: Connection accepted (not in blacklist)", __PRETTY_FUNCTION__);
         SteamUdpSocketImplOnP2PSessionRequest(thisPtr, request);
+        g_hook->dynamiteSyncImpl.packetsSeen.Reset();
     }
 
     void SetSteamIdHook(void *param, uint64_t *steamID) {

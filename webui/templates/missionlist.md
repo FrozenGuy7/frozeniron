@@ -5,7 +5,7 @@
 <p>A good (read: tested) choice for first coop experience is Mission 5, OVER THE FENCE.</p>
 
 <p>Missions marked with `?` are not confirmed to be playable to the end. Report if they are working on
-<a href="https://github.com/unknown321/dynamite/issues" target="_blank">GitHub</a> or
+<a href="https://github.com/FrozenGuy7/frozeniron/issues" target="_blank">GitHub</a> or
 <a href="https://discord.gg/3XwAsWV" target="_blank">Modders' Heaven Discord</a>, "modding-showcase" -> "dynamite" thread.</p>
 
 <p>Gray rows = disabled missions, which are not enabled for various reasons. You can still play them solo as host or client.</p>

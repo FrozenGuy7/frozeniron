@@ -1,7 +1,7 @@
 package main
 
 import (
-	"dynamite/cli"
+	"frozeniron/cli"
 )
 
 //go:generate go run moddata/coop_essentials/generate.go

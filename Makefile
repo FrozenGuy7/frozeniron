@@ -1,4 +1,4 @@
-PRODUCT=dynamite
+PRODUCT=frozeniron
 GOOS=linux
 GOARCH=amd64
 NAME=$(PRODUCT)-$(GOOS)-$(GOARCH)$(EXT)

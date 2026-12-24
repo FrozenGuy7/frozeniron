@@ -17,6 +17,13 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - CI build on every push and pull request; tagged builds create a draft GitHub release.
 - Contribution guide, changelog, issue and pull request templates.
 
+### Changed
+
+- Renamed to frozeniron: installer binaries (`frozeniron-windows-amd64.exe`, `frozeniron-linux-amd64`), web UI,
+  log banner, and the update check and links, which now point at this repository. The settings folder (`dynamite/`),
+  the co-op save files (`DYNAMITE_*`) and the log file keep their names, so existing settings and saves are still
+  found.
+
 ### Fixed
 
 - Line endings: every file is checked out with LF on every OS, so Windows builds pack the same Lua scripts as

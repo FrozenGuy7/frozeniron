@@ -2,9 +2,11 @@
 #define HOOK_UTIL_H
 
 #include "Tpp/PlayerDamage.h"
+#include "TargetSelection.h"
 #include "Tpp/TppTypes.h"
 #include <map>
 #include <string>
+#include <vector>
 
 #define MAP_MAX_X 7000
 #define MAP_MAX_Y 7000

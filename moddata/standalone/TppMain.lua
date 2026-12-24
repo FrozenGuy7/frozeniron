@@ -637,6 +637,11 @@ function e.OnMissionCanStart()
 
 	if e.IsCoop(vars.missionCode) then
 		Dynamite.AcceptMarkerRequests()
+		-- frozeniron: on a save that hasn't finished Missions 1 and 2 (10020, 10030) the players can't connect
+		if not Dynamite.Disabled and not TppStory.IsMissionCleard(10030) then
+			TppUiCommand.AnnounceLogView("frozeniron: finish Missions 1 and 2 on this save first, co-op can't connect yet")
+			Dynamite.Log("Mission 2 (10030) not cleared on this save, co-op won't connect")
+		end
 	end
 end
 function e.OnMissionGameStart(n)

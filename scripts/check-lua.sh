@@ -27,5 +27,6 @@ mapfile -d '' files < <(find moddata -name '*.lua' -print0 | sort -z)
 "$LUAC" -p "${files[@]}"
 echo "lua: ${#files[@]} files parse"
 
-mapfile -t called < <(grep -rhoE 'Dynamite\.[A-Za-z_]+' moddata --include='*.lua' | sed 's/^Dynamite\.//' | sort -u)
+# names followed by "(": calls, not fields such as Dynamite.Disabled
+mapfile -t called < <(grep -rhoE 'Dynamite\.[A-Za-z_]+ *\(' moddata --include='*.lua' | sed -E 's/^Dynamite\.([A-Za-z_]+).*/\1/' | sort -u)
 "$LUA" scripts/test-dynamite-stub.lua moddata/standalone/Tpp.lua "${called[@]}"

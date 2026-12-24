@@ -59,24 +59,26 @@ type LimitListEntry struct {
 	Note    string
 }
 
+// list entries are stored in a single comma-separated ini value;
+// ini writer quotes the whole value if it contains comment characters, which breaks steamID parsing in hook
+var noteReplacer = strings.NewReplacer(",", " ", "#", " ", ";", " ", "`", " ", "\r", " ", "\n", " ")
+
 func (l LimitListEntry) String() string {
-	return fmt.Sprintf("%d (%s)", l.SteamID, strings.ReplaceAll(l.Note, ",", " "))
+	return fmt.Sprintf("%d (%s)", l.SteamID, noteReplacer.Replace(l.Note))
 }
 
+// FromString parses "123 (note)"; note is optional and may contain parentheses
 func FromString(s string) (LimitListEntry, error) {
-	splits := strings.Split(strings.TrimSuffix(s, ")"), "(")
-	if len(splits) != 2 {
-		return LimitListEntry{}, fmt.Errorf("invalid format, expected '123 (note)'")
-	}
+	id, note, _ := strings.Cut(s, "(")
 
-	sid, err := steamid.ValidateString(strings.TrimSpace(splits[0]))
+	sid, err := steamid.ValidateString(strings.TrimSpace(id))
 	if err != nil {
-		return LimitListEntry{}, err
+		return LimitListEntry{}, fmt.Errorf("invalid format, expected '123 (note)': %w", err)
 	}
 
 	ll := LimitListEntry{
 		SteamID: sid,
-		Note:    splits[1],
+		Note:    strings.TrimSuffix(strings.TrimSpace(note), ")"),
 	}
 
 	return ll, nil

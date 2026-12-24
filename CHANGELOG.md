@@ -68,6 +68,11 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
   fields, unknown message types and Quiet payloads shorter than the 176 bytes the handlers copy, which could crash the
   game or read past the packet; it also checked the whole receive buffer instead of the bytes received. Too-small
   packets are rejected too. From JustSomeSir's fork, with host-side unit tests (ASan and UBSan) that CI runs on Linux.
+- Blacklist and whitelist entries: a note with `(` or `)` stopped the web UI from opening, and a note with `#` or `;`
+  made the ini writer quote the whole list, so the hook skipped the first entry and the first blacklisted player
+  could join. Notes are cleaned on save, the hook strips quotes and spaces around entries, Steam profile URLs that
+  don't resolve are refused instead of saved as ID 0, and empty rows are skipped. From illegalcheese84's fork, with
+  Go tests.
 - A second installer instance no longer opens the web UI in the browser. It binds the web UI port before the health
   check starts, so when the port is taken it prints the error and exits instead of polling the first instance.
 

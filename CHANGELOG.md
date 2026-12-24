@@ -23,6 +23,9 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - Ghidra scripts in `tools/ghidra`: name the mod's functions and patch sites in either game version, and analyze
   `mgsvtpp.exe` headless without running out of memory.
 - Contribution guide, changelog, issue and pull request templates.
+- For testing on one PC: with an instance id (`DYNAMITE_INSTANCE` or `dynamite/instance.txt`), a second copy of the
+  game keeps running instead of exiting at startup. Without an id nothing changes. From JustSomeSir's fork, with a
+  unit test.
 - The mission scripts keep working without the DLL: when it is missing or has turned itself off, `Tpp.lua` puts in a
   `Dynamite` table whose functions report "no co-op session", so the game plays as single-player. CI tests the stub
   against every `Dynamite` function the scripts call.

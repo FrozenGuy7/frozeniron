@@ -26,6 +26,7 @@
 
 #include "DynamiteHook.h"
 #include "DynamiteLua.h"
+#include "SecondInstance.h"
 
 namespace Dynamite {
     namespace {
@@ -290,6 +291,9 @@ namespace Dynamite {
         if (!ReadConfig() || !Install()) {
             return;
         }
+
+        // after Install, so a disabled hook changes nothing; the game creates its mutex about 1 s after start
+        SetupSecondInstance();
 
         dynamiteCore.WithConfig(&cfg);
         log->info("hooks and patches installed");

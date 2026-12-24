@@ -1,5 +1,6 @@
 #include "dynamite.h"
 #include "patch.h"
+#include "spdlog/spdlog.h"
 #include <vector>
 
 namespace Dynamite {
@@ -257,7 +258,11 @@ namespace Dynamite {
         // that will allow longer addresses
         // lets keep it simple for now
 
-        if (url.length() > 69) {
+        // The new URL overwrites the game's own string in place. The free space after that string ends where a 16-byte
+        // constant begins: 64 bytes in 1.0.15.3 and 56 in 1.0.15.4, terminating zero included.
+        const size_t maxLength = gameVersion == GameVersion::V1_0_15_4 ? 55 : 63;
+        if (url.length() > maxLength) {
+            spdlog::error("master server url is {} characters long, game version {} has room for {}", url.length(), GameVersionName(gameVersion), maxLength);
             return false;
         }
         // clang-format off

@@ -15,6 +15,7 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - Roadmap to 1.0 in `docs/ROADMAP.md`.
 - Native Windows build without Docker: `scripts/build-windows.sh`.
 - CI build on every push and pull request; tagged builds create a draft GitHub release.
+- CI checks the Lua syntax of every mod script (`scripts/check-lua.sh`) and runs the Go tests.
 - Contribution guide, changelog, issue and pull request templates.
 
 ### Changed

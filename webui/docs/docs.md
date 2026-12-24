@@ -31,7 +31,6 @@ co-op save files still use the dynamite name.
     * [Uninstalling](#uninstalling)
     * [Restoring or replacing co-op save files](#restoring-or-replacing-co-op-save-files)
     * [Executing custom lua code (info for modders)](#executing-custom-lua-code-info-for-modders)
-    * [Supporting the mod](#supporting-the-mod)
     * [License](#license)
 <!-- TOC -->
 
@@ -320,12 +319,6 @@ Code is dynamically reloaded on `Master Key` + `Reload Key` press (`V + E` by de
 ---
 
 <a href="/" class="btn-launch">Proceed to configuration</a>
-
----
-
-### Supporting the mod
-
-Support the project monetarily <a href="https://boosty.to/unknown321/donate" target="_blank">here</a>
 
 ---
 

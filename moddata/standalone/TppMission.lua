@@ -1093,7 +1093,6 @@ function e.MissionGameEnd(n)
 			TppNetworkUtil.SessionDisconnectPreparingMembers()
 			TppNetworkUtil.CloseSession()
 			Dynamite.ResetClientSessionState()
-			Dynamite.MissionComplete()
 		end
 	end
 end
@@ -1237,11 +1236,6 @@ function e.OnEndMissionReward()
 		end
 	end
 	e.ResetNeedWaitMissionInitialize()
-
-	Dynamite.Log("Donated: " .. tostring(Dynamite.Donated()) .. ", missions completed: " .. tostring(Dynamite.GetMissionsCompleted()))
-	if not Dynamite.Donated() and Dynamite.GetMissionsCompleted() % 3 == 0 and Dynamite.GetMissionsCompleted() > 0 then
-		TppUiCommand.ShowPopup("dynamite_donate", Popup.TYPE_ONE_BUTTON)
-	end
 end
 function e.MissionFinalize(n)
 	local a, r, i, t, o, l

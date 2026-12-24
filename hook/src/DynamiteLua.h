@@ -28,9 +28,6 @@ namespace Dynamite {
     int l_RequestVar(lua_State *L);
     int l_Ping(lua_State *L);
     int l_Log(lua_State *L);
-    int l_Donated(lua_State *L);
-    int l_MissionComplete(lua_State *L);
-    int l_GetMissionsCompleted(lua_State *L);
     int l_GetActiveEquipmentID(lua_State *L);
     int l_GetEquipIDInSlot(lua_State *L);
 }

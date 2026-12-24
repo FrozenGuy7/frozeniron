@@ -24,6 +24,12 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
   the co-op save files (`DYNAMITE_*`) and the log file keep their names, so existing settings and saves are still
   found.
 
+### Removed
+
+- The in-game donation popup shown every 3 missions, with the mission counter that timed it (`dynamite/missions.txt`
+  is no longer written; an existing one can be deleted).
+- The installer's Donate page, its menu link and the footer's donation badge. The footer credits dynamite instead.
+
 ### Fixed
 
 - Line endings: every file is checked out with LF on every OS, so Windows builds pack the same Lua scripts as

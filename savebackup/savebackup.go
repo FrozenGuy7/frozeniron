@@ -18,7 +18,14 @@ import (
 var usernameRegex = regexp.MustCompile(`^[0-9]+$`)
 var backupRegex = regexp.MustCompile(`^[0-9]+\.dynamite\.[0-9]+.zip$`)
 
+// GetAccountDirectory returns Steam's userdata directory, which holds one directory per Steam account. It looks where
+// the game is installed, where the registry says Steam is (Windows) and in the usual places. If none has userdata, it
+// returns the default location, for messages.
 func GetAccountDirectory() (string, error) {
+	if u, ok := findUserdata(steamRoots()); ok {
+		return u, nil
+	}
+
 	var steamPath string
 
 	switch runtime.GOOS {

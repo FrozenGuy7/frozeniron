@@ -12,9 +12,16 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 
 ### Added
 
+- Game version 1.0.15.4 (the June 2026 update): the hook detects the game version at startup and uses the matching
+  addresses, and shows an error instead of crashing on an unknown version. Port by bimmylarter, checked independently
+  with `tools/addressport/crosscheck.py`. Not yet tested in-game.
+- The installer accepts the 1.0.15.4 `00.dat`, and replaces a `00.dat.vendor` left over from an older game version.
 - Roadmap to 1.0 in `docs/ROADMAP.md`.
 - Native Windows build without Docker: `scripts/build-windows.sh`.
 - CI build on every push and pull request; tagged builds create a draft GitHub release.
+- CI checks the Lua syntax of every mod script (`scripts/check-lua.sh`) and runs the Go tests.
+- Ghidra scripts in `tools/ghidra`: name the mod's functions and patch sites in either game version, and analyze
+  `mgsvtpp.exe` headless without running out of memory.
 - Contribution guide, changelog, issue and pull request templates.
 
 ### Changed
@@ -29,11 +36,24 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - The in-game donation popup shown every 3 missions, with the mission counter that timed it (`dynamite/missions.txt`
   is no longer written; an existing one can be deleted).
 - The installer's Donate page, its menu link and the footer's donation badge. The footer credits dynamite instead.
+- The unused `patch` package, an early approach that patched `mgsvtpp.exe` on disk. Its notes on code caves and on
+  patches that break the game stay in git history (commit `3b06136`).
 
 ### Fixed
 
 - Line endings: every file is checked out with LF on every OS, so Windows builds pack the same Lua scripts as
   Linux builds.
+- On Linux, when `xdg-open` can't open the web UI (as on a Steam Deck), the installer tries `gio`,
+  `sensible-browser`, `x-www-browser` and Steam's own browser, and otherwise says which address to open.
+- A custom master server URL longer than the game's string has room for overwrote the data after it. The web UI now
+  refuses URLs over 55 characters, and the hook checks the limit for the running game version.
+- The installer found Steam accounts only under `C:\Program Files (x86)\Steam`. It now also looks in the Steam
+  directory the game is installed in, where the registry says Steam is, and the usual Linux, Steam Deck and Flatpak
+  directories.
+- Builds from an untagged commit showed a release number they weren't (`v0.6.1` in the installer, `v0.6.0` in the
+  DLL log). Both now show `git describe` output such as `v0.6.0-13-gbdb8b38`, and the exact tag for a release.
+- The update check compared versions as strings, so `v0.10.0` would have counted as older than `v0.9.0`. It now
+  compares version numbers and picks the newest release tag.
 - A second installer instance no longer opens the web UI in the browser. It binds the web UI port before the health
   check starts, so when the port is taken it prints the error and exits instead of polling the first instance.
 

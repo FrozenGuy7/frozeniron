@@ -377,7 +377,7 @@ namespace Dynamite {
                 std::stringstream msg;
                 msg << "Failed to apply patch: " << p.description << " (" << p.address << ").";
                 spdlog::error(msg.str());
-                ShowMessageBox(msg.str().c_str(), "Dynamite error", MB_ICONERROR);
+                ShowMessageBox(msg.str().c_str(), "frozeniron error", MB_ICONERROR);
                 exit(1);
             }
         }
@@ -385,7 +385,7 @@ namespace Dynamite {
         if (!PatchMasterServerURL(cfg.MasterServerURL)) {
             auto msg = "Failed to patch master server url.";
             spdlog::error(msg);
-            ShowMessageBox(msg, "Dynamite error", MB_ICONERROR);
+            ShowMessageBox(msg, "frozeniron error", MB_ICONERROR);
             exit(1);
         }
 

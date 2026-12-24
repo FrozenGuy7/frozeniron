@@ -3,6 +3,7 @@ package util
 import (
 	"crypto/md5"
 	"encoding/xml"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -52,7 +53,7 @@ func GetVersion() Version {
 	commit := ""
 	commitDate := ""
 	dirty := false
-	tag := ""
+	var tag string
 
 	for _, k := range bf.Settings {
 		switch k.Key {
@@ -66,7 +67,7 @@ func GetVersion() Version {
 		}
 	}
 
-	tag = strings.Split(bf.Main.Version, "-")[0]
+	tag = versionTag(describe, bf.Main.Version, commit, dirty)
 
 	return Version{
 		Commit: commit,
@@ -195,8 +196,7 @@ func OpenURL(url string) error {
 			cmd = "cmd.exe"
 			args = []string{"/c", "start", url}
 		} else {
-			cmd = "xdg-open"
-			args = []string{url}
+			return openURLLinux(url)
 		}
 	}
 	if len(args) > 1 {
@@ -219,4 +219,46 @@ func isWSL() bool {
 		return false
 	}
 	return strings.Contains(strings.ToLower(string(releaseData)), "microsoft")
+}
+
+// linuxOpeners lists commands that open url, most common first. The last one asks a running Steam client to open it
+// in Steam's own browser, which also works on a Steam Deck in Game Mode.
+func linuxOpeners(url string) [][]string {
+	return [][]string{
+		{"xdg-open", url},
+		{"gio", "open", url},
+		{"sensible-browser", url},
+		{"x-www-browser", url},
+		{"steam", "steam://openurl/" + url},
+	}
+}
+
+func openURLLinux(url string) error {
+	var errs []error
+	for _, c := range linuxOpeners(url) {
+		if _, err := exec.LookPath(c[0]); err != nil {
+			continue
+		}
+		cmd := exec.Command(c[0], c[1:]...)
+		g := GetAttr()
+		cmd.SysProcAttr = &g
+		if err := cmd.Start(); err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", c[0], err))
+			continue
+		}
+		if c[0] == "steam" {
+			return nil // hands the URL to the running client; don't wait for a client that wasn't running
+		}
+		if err := cmd.Wait(); err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", c[0], err))
+			continue
+		}
+		return nil
+	}
+
+	if len(errs) == 0 {
+		return fmt.Errorf("no command to open a browser found (tried xdg-open, gio, sensible-browser, x-www-browser, steam)")
+	}
+
+	return errors.Join(errs...)
 }

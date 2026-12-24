@@ -247,25 +247,12 @@ func Save(w http.ResponseWriter, r *http.Request) {
 	if Config.Dynamite.UseLocalMasterServer {
 		Config.MasterServer.URL = masterserver.DefaultClientAddress
 	} else {
-		Config.MasterServer.URL = r.FormValue("Config.MasterServer.URL")
-		u, err := url.Parse(Config.MasterServer.URL)
+		u, err := normalizeMasterServerURL(r.FormValue("Config.MasterServer.URL"))
 		if err != nil {
-			http.Error(w, fmt.Sprintf("Invalid master server url %s: %s", Config.MasterServer.URL, err.Error()), http.StatusBadRequest)
+			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
 		}
-
-		if !strings.HasSuffix(u.RequestURI(), "/tppstm/gate") {
-			if u.Path == "" || u.Path == "/" {
-				u.Path = "/tppstm/gate"
-				u.RawPath = ""
-				u.RawQuery = ""
-				u.RawFragment = ""
-			} else {
-				http.Error(w, fmt.Sprintf("Master server url must end in /tppstm/gate"), http.StatusBadRequest)
-				return
-			}
-		}
-		Config.MasterServer.URL = u.String()
+		Config.MasterServer.URL = u
 	}
 
 	Config.Misc.PlaySound = r.FormValue("Config.Misc.PlaySound") == "on"
@@ -411,4 +398,29 @@ func License(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+}
+
+// normalizeMasterServerURL adds the /tppstm/gate path when the URL has none, and rejects URLs the game can't take.
+func normalizeMasterServerURL(raw string) (string, error) {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return "", fmt.Errorf("invalid master server url %s: %w", raw, err)
+	}
+
+	if !strings.HasSuffix(u.RequestURI(), "/tppstm/gate") {
+		if u.Path != "" && u.Path != "/" {
+			return "", fmt.Errorf("master server url must end in /tppstm/gate")
+		}
+		u.Path = "/tppstm/gate"
+		u.RawPath = ""
+		u.RawQuery = ""
+		u.RawFragment = ""
+	}
+
+	s := u.String()
+	if len(s) > config.MaxMasterServerURLLength {
+		return "", fmt.Errorf("master server url %s is %d characters long; the game has room for %d", s, len(s), config.MaxMasterServerURLLength)
+	}
+
+	return s, nil
 }

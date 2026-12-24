@@ -34,10 +34,14 @@ jobs:
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-lua51
 
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+
+      - name: lua syntax
+        run: MSYS2_ROOT= ./scripts/check-lua.sh
 
       - name: build
         run: MSYS2_ROOT= ./scripts/build-windows.sh
@@ -45,6 +49,9 @@ jobs:
       - name: go vet
         # after the build: go vet needs the embedded DLL and packed moddata it generates
         run: CGO_ENABLED=0 go vet ./...
+
+      - name: go test
+        run: CGO_ENABLED=0 go test ./...
 
       - uses: actions/upload-artifact@v4
         with:

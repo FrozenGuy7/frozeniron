@@ -44,14 +44,33 @@ func Check() (bool, string, error) {
 		return false, "", fmt.Errorf("failed to unmarshal update tag list: %w", err)
 	}
 
-	if len(tags) == 0 {
-		return false, "", fmt.Errorf("no update tags found")
+	return newer(v.Tag, tags)
+}
+
+// newer reports whether tags hold a release newer than the one the running build is based on, and which.
+func newer(current string, tags []RespEntry) (bool, string, error) {
+	base := util.ReleaseBase(current)
+	if base == "" {
+		return false, "", fmt.Errorf("this build (%s) isn't based on a release", current)
 	}
 
-	latest := tags[0].Name
-	if v.Tag >= latest {
+	latest := ""
+	for _, t := range tags {
+		if _, ok := util.CompareSemver(t.Name, t.Name); !ok {
+			continue // not a version tag
+		}
+		if c, _ := util.CompareSemver(t.Name, latest); latest == "" || c > 0 {
+			latest = t.Name
+		}
+	}
+
+	if latest == "" {
+		return false, "", fmt.Errorf("no release tags found")
+	}
+
+	if c, _ := util.CompareSemver(base, latest); c >= 0 {
 		return false, "", nil
 	}
 
-	return true, tags[0].Name, nil
+	return true, latest, nil
 }

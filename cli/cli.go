@@ -195,6 +195,7 @@ func Run() {
 				slog.Info(fmt.Sprintf("Opening %s in browser", u))
 				if err = util.OpenURL(u); err != nil {
 					slog.Error("Cannot open Web UI in browser", "error", err.Error())
+					slog.Error(fmt.Sprintf("Open %s in a browser yourself to continue. On a Steam Deck, use Desktop Mode.", u))
 				}
 				break HSLoop
 			}

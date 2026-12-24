@@ -72,6 +72,11 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
   are still used once while duplicates and very old ones are dropped. Late pings, sight markers and emblems are
   applied; other late messages are still dropped so they can't overwrite newer state. A client accepted through the
   blacklist path now starts with fresh receive state, as on the other paths. From illegalcheese84's fork.
+- Fixes from a code audit of the netcode and hook. A var sync packet could write past the end of a game variable's
+  array; the range is now checked against the local variable. Messages with missing optional fields no longer read a
+  null pointer, var handles get all 16 bytes the game writes, and the emblem code no longer frees memory it doesn't
+  own. Enemy targeting ran on its own thread and called game functions from there; it now runs from the game's
+  player update. From danielnoam's fork.
 - Builds from an untagged commit showed a release number they weren't (`v0.6.1` in the installer, `v0.6.0` in the
   DLL log). Both now show `git describe` output such as `v0.6.0-13-gbdb8b38`, and the exact tag for a release.
 - The update check compared versions as strings, so `v0.10.0` would have counted as older than `v0.9.0`. It now

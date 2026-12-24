@@ -2,12 +2,12 @@ package handlers
 
 import (
 	"context"
-	"dynamite/config"
-	"dynamite/masterserver"
-	"dynamite/savebackup"
-	"dynamite/util"
-	handlers "dynamite/webui/templates"
 	"fmt"
+	"frozeniron/config"
+	"frozeniron/masterserver"
+	"frozeniron/savebackup"
+	"frozeniron/util"
+	handlers "frozeniron/webui/templates"
 	"html/template"
 	"log/slog"
 	"math/rand"

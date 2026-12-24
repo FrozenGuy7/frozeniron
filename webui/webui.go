@@ -1,12 +1,12 @@
 package webui
 
 import (
-	"dynamite/config"
-	"dynamite/util"
-	"dynamite/webui/handlers"
-	"dynamite/webui/static"
 	"errors"
 	"fmt"
+	"frozeniron/config"
+	"frozeniron/util"
+	"frozeniron/webui/handlers"
+	"frozeniron/webui/static"
 	"log/slog"
 	"net/http"
 	"os"

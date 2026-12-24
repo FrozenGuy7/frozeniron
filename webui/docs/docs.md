@@ -4,7 +4,9 @@
 Usage
 ====
 
-dynamite is a 2 player co-op mod for Metal Gear Solid V: The Phantom Pain in early development stage.
+frozeniron is a 2 player co-op mod for Metal Gear Solid V: The Phantom Pain in early development stage. It continues
+<a href="https://github.com/unknown321/dynamite" target="_blank">dynamite</a> by unknown321; the settings folder and the
+co-op save files still use the dynamite name.
 
 <!-- TOC -->
 * [Usage](#usage)
@@ -13,7 +15,7 @@ dynamite is a 2 player co-op mod for Metal Gear Solid V: The Phantom Pain in ear
     * [Requirements](#requirements)
     * [Configuration](#configuration)
       * [Co-op](#co-op)
-      * [dynamite](#dynamite)
+      * [frozeniron](#frozeniron)
       * [Master server](#master-server)
       * [Key bindings](#key-bindings)
       * [Miscellaneous](#miscellaneous)
@@ -27,7 +29,7 @@ dynamite is a 2 player co-op mod for Metal Gear Solid V: The Phantom Pain in ear
       * [Mission not loading](#mission-not-loading)
       * [Providing crash info](#providing-crash-info)
     * [Uninstalling](#uninstalling)
-    * [Restoring or replacing dynamite save files](#restoring-or-replacing-dynamite-save-files)
+    * [Restoring or replacing co-op save files](#restoring-or-replacing-co-op-save-files)
     * [Executing custom lua code (info for modders)](#executing-custom-lua-code-info-for-modders)
     * [Supporting the mod](#supporting-the-mod)
     * [License](#license)
@@ -79,22 +81,22 @@ by adding them to `Whitelist`. If whitelist has entries in it, blacklist is igno
 
 ---
 
-#### dynamite
+#### frozeniron
 
-Before installation dynamite creates backup of your save files in a zip file, creates a copy of them and uses that copy.
+Before installation frozeniron creates backup of your save files in a zip file, creates a copy of them and uses that copy.
 For that, `Account Directory` is used. If there is only one account on your PC and Steam is installed in usual location,
 this field will be filled automatically.
 
 If you need to change `Web UI address/port` to avoid port conflicts/listening interface, change the corresponding field.
 
-`Master Key` is the key that will be used in combination with other keys during gameplay to invoke various dynamite
+`Master Key` is the key that will be used in combination with other keys during gameplay to invoke various frozeniron
 features. Default value is `V` (`ZOOM_CHANGE`).
 
 `Reload Key` is the key to reload configuration and loaded lua scripts in game. Hold `Master Key` and `Reload Key`
 for a second together; in case of success `Keys bound` will be printed in game log. Default value is `E` (`ACTION`).
 
 Check `Skip Web UI on start` if you are fine with current settings; on the next launch Web UI won't open in browser,
-no installation will be performed, you can start the game right after launching dynamite executable.
+no installation will be performed, you can start the game right after launching the frozeniron executable.
 
 ---
 
@@ -104,7 +106,7 @@ Master server holds records about your online resources; game requires working c
 Usually, after a mission some data is sent to original master server, including your records. Co-op sessions differ
 from regular single-player missions in variety of ways; wrong or broken data might be sent to the server. Wrong data
 *may*
-result in online ban from original server. To protect your account, dynamite comes with bundled master server
+result in online ban from original server. To protect your account, frozeniron comes with bundled master server
 implementation <a href="https://github.com/unknown321/fuse" target="_blank">fuse</a>, which runs locally.
 
 `Use Local Master Server` will start a local server on port 6667. If you want to connect to another public master server
@@ -114,7 +116,7 @@ instance (**not recommended**), uncheck it and enter address in the `URL` field.
 
 #### Key bindings
 
-You can add and change key combinations to run dynamite functions (see [Playing](#Playing)) or external lua scripts.
+You can add and change key combinations to run frozeniron functions (see [Playing](#Playing)) or external lua scripts.
 
 To use them, hold `Master Key` for a second and press key from the table to call corresponding function in game.
 
@@ -135,8 +137,8 @@ disable it.
 
 1. Right-click the game in the Steam library and choose `Properties`, then go to the `Local files` tab and
    click `Browse local files`
-2. Put dynamite executable into the game directory
-3. Launch dynamite executable
+2. Put the frozeniron executable (`frozeniron-windows-amd64.exe`) into the game directory
+3. Launch the frozeniron executable
 4. Browser window will open
 5. Linux / SteamOS only: you must set custom launch options before starting the game: Steam --> MGSV:TPP
    --> Game properties --> Set Launch Options: `WINEDLLOVERRIDES="dinput8.dll=n,b" %command%`
@@ -149,14 +151,14 @@ keep console window open - master server is running in there.
 
 ### Updating
 
-Download latest release from <a href="https://github.com/unknown321/dynamite/releases/latest" target="_blank">GitHub</a>
+Download latest release from <a href="https://github.com/FrozenGuy7/frozeniron/releases/latest" target="_blank">GitHub</a>
 and launch the executable. This mod is **not** available on Nexus Mods or Discord and distributed only through GitHub.
 
 ---
 
 ### Playing
 
-**Note**: dynamite uses its own save files, which are a copy of yours. However, online resources and funds are **not**
+**Note**: frozeniron uses its own save files, which are a copy of yours. However, online resources and funds are **not**
 transferred to local master server; stub data is used instead.
 
 **Note**: various online features (such as FOB missions, PF rankings) are not working at the moment.
@@ -166,7 +168,7 @@ Playing with others **requires** some sort of communication, be it text or voice
 Steps:
 
 1. Agree on roles (host/client)
-2. Configure dynamite
+2. Configure frozeniron
 3. Launch the game
 4. Choose working mission from <a href="/missionlist>list</a> and tell it to your partner
 
@@ -236,7 +238,7 @@ You can (and will) experience various issues such as:
 - broken mission scripts preventing you from finishing the mission
 - everything else
 
-You can report these on <a href="https://github.com/unknown321/dynamite/issues" target="_blank">GitHub</a> (recommended)
+You can report these on <a href="https://github.com/FrozenGuy7/frozeniron/issues" target="_blank">GitHub</a> (recommended)
 or ask for help in <a href="https://discord.gg/3XwAsWV" target="_blank">Modders' Heaven Discord</a>.
 
 ---
@@ -270,15 +272,15 @@ choose `Properties`; then go to the `Local Files` tab and click on `Verify integ
 
 Remove manually from game directory:
 
-- dynamite executable
-- dynamite directory
+- the frozeniron executable (or the dynamite one, from an older install)
+- the `dynamite` folder (settings and logs; it keeps that name)
 - `dinput8.dll`
 
 After that game will use your regular saves.
 
 ---
 
-### Restoring or replacing dynamite save files
+### Restoring or replacing co-op save files
 
 1. Disable Steam Cloud sync for TPP and GZ (yes, both of them).
 2. Turn off Steam.
@@ -291,8 +293,8 @@ After that game will use your regular saves.
 
 4. Delete all files named `DYNAMITE_*` in both directories (and keep everything else).
 5. Start Steam
-6. Remove dynamite directory from game directory
-7. Reinstall dynamite
+6. Remove the `dynamite` folder from the game directory
+7. Reinstall frozeniron
 8. Start the game, let it save somewhere, close the game
 9. Enable Steam cloud sync, select "local" when cloud warning pops up.
 

@@ -15,7 +15,7 @@ Build:
 make release
 ```
 
-Grab `dynamite-<OS>-amd64` binary in main directory.
+Grab `frozeniron-<OS>-amd64` binary in main directory.
 
 ### Dockerless build:
 
@@ -59,6 +59,6 @@ From Git Bash or MSYS2, in the repository root:
 ./scripts/build-windows.sh
 ```
 
-It builds `dinput8.dll`, runs `go generate`, and writes `dynamite-windows-amd64.exe` and `dynamite-linux-amd64` to
+It builds `dinput8.dll`, runs `go generate`, and writes `frozeniron-windows-amd64.exe` and `frozeniron-linux-amd64` to
 the repository root (`SKIP_LINUX=1` skips the Linux one). If MSYS2 isn't in `C:\msys64`, set `MSYS2_ROOT`; if Go isn't
 on `PATH` or in `%LOCALAPPDATA%\Programs\go`, set `GO_BIN_DIR`. CI runs the same script.

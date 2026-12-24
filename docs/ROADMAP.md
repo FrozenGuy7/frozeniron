@@ -1,4 +1,4 @@
-Roadmap: dynamite 1.0
+Roadmap: frozeniron 1.0
 ====
 
 Plan for taking dynamite from upstream v0.6.0 (unmaintained) to a finished co-op mod with host-authoritative world
@@ -80,7 +80,7 @@ Goal: v0.7.0, matching v0.6.0 features on 1.0.15.4.
 | 0.1 | Fork on GitHub, push, enable CI, set up issue labels and milestones (one per phase). Move still-relevant upstream issues across. Delete dead code (`patch/`, which nothing imports anymore).                                                                                                             |
 | 0.2 | Collect binaries: 1.0.15.3 (depot 287701, manifest `2518831260221836800`) and 1.0.15.4 (current Steam), each with `mgsvtpp.exe` and `master/0/00.dat`. Import both exes into one Ghidra project.                                                                                                    |
 | 0.3 | Port addresses: run Ghidra Version Tracking from 1.0.15.3 to 1.0.15.4. Produce `mgsvtpp_addresses_1_0_15_4_en.h`. Re-check every patch's `expected` bytes and the master server URL string location.                                                                                              |
-| 0.4 | Version guard: at startup, identify the exe (PE timestamp + hash). If it is unknown, show "unsupported game version, dynamite disabled" and install no hooks, instead of crashing or exiting.                                                                                                       |
+| 0.4 | Version guard: at startup, identify the exe (PE timestamp + hash). If it is unknown, show "unsupported game version, co-op disabled" and install no hooks, instead of crashing or exiting.                                                                                                       |
 | 0.5 | Signature scanning: generate an AOB signature for every function and patch site (Ghidra script), resolve them at startup, cache results keyed by exe hash. Keep the static tables as a fallback.                                                                                                     |
 | 0.6 | Rebase Lua: extract vanilla Lua from both `00.dat` versions, diff vanilla against vanilla, then three-way merge the mod changes. The installer gets a table of known `00.dat` checksums, each mapped to its script set.                                                                               |
 | 0.7 | Installer bugs: second instance not exiting (#102), repeated reinstall (#76), Steam account detection (#92), brand-new save warning (#108), browser not opening (#127), port in use (#133). Point the update check at the fork's releases.                                                          |

@@ -1,15 +1,15 @@
 package cli
 
 import (
-	"dynamite/config"
-	"dynamite/installer"
-	"dynamite/masterserver"
-	"dynamite/updatecheck"
-	"dynamite/util"
-	"dynamite/webui"
-	"dynamite/webui/handlers"
 	"flag"
 	"fmt"
+	"frozeniron/config"
+	"frozeniron/installer"
+	"frozeniron/masterserver"
+	"frozeniron/updatecheck"
+	"frozeniron/util"
+	"frozeniron/webui"
+	"frozeniron/webui/handlers"
 	"log/slog"
 	"net/http"
 	"os"
@@ -29,7 +29,7 @@ func Run() {
 	flag.BoolVar(&installAndExit, "installAndExit", false, "install and exit")
 
 	flag.Usage = func() {
-		fmt.Println("dynamite, MGSV:TPP co-op mod")
+		fmt.Println("frozeniron, MGSV:TPP co-op mod (continues dynamite by unknown321)")
 		dirty := ""
 		if vers.Dirty {
 			dirty = ", dirty"
@@ -46,7 +46,7 @@ func Run() {
 
 	flag.Parse()
 
-	slog.Info("dynamite, MGSV:TPP co-op mod", "version", vers.Tag, "commit", vers.Commit, "build time", vers.Date, "dirty", vers.Dirty)
+	slog.Info("frozeniron, MGSV:TPP co-op mod", "version", vers.Tag, "commit", vers.Commit, "build time", vers.Date, "dirty", vers.Dirty)
 
 	if _, err = os.Stat("mgsvtpp.exe"); err != nil {
 		slog.Error("mgsvtpp.exe not found. Press Enter to exit.")

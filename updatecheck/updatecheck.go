@@ -1,15 +1,15 @@
 package updatecheck
 
 import (
-	"dynamite/util"
 	"encoding/json"
 	"fmt"
+	"frozeniron/util"
 	"io"
 	"net/http"
 	"time"
 )
 
-var u = "https://api.github.com/repos/unknown321/dynamite/tags"
+var u = "https://api.github.com/repos/FrozenGuy7/frozeniron/tags"
 
 type RespEntry struct {
 	Name       string `json:"name"`

@@ -7,8 +7,8 @@
 #   - git
 #
 # Output (repo root):
-#   dynamite-windows-amd64.exe
-#   dynamite-linux-amd64        (skip with SKIP_LINUX=1)
+#   frozeniron-windows-amd64.exe
+#   frozeniron-linux-amd64        (skip with SKIP_LINUX=1)
 
 set -euo pipefail
 
@@ -44,10 +44,10 @@ export CGO_ENABLED=0
 GOOS= GOARCH= go generate -v -x
 
 echo "==> building installer"
-GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="-w -s" -o dynamite-windows-amd64.exe .
+GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="-w -s" -o frozeniron-windows-amd64.exe .
 if [ "${SKIP_LINUX:-0}" != "1" ]; then
-    GOOS=linux GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="-w -s" -o dynamite-linux-amd64 .
+    GOOS=linux GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="-w -s" -o frozeniron-linux-amd64 .
 fi
 
 echo "==> done"
-ls -la dynamite-*-amd64* "$BUILD_DIR/dinput8.dll"
+ls -la frozeniron-*-amd64* "$BUILD_DIR/dinput8.dll"

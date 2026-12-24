@@ -1,10 +1,10 @@
 package config
 
 import (
-	"dynamite/masterserver"
-	"dynamite/savebackup"
-	"dynamite/util"
 	"fmt"
+	"frozeniron/masterserver"
+	"frozeniron/savebackup"
+	"frozeniron/util"
 	"log/slog"
 	"os"
 	"strings"

@@ -1,17 +1,24 @@
-dynamite
+frozeniron
 ===
 
-> [!IMPORTANT]
-> This project is no longer maintained
+Two-player co-op for Metal Gear Solid V: The Phantom Pain.
 
-dynamite is a 2 player co-op mod for Metal Gear Solid V: The Phantom Pain in early development stage.
+frozeniron continues [dynamite](https://github.com/unknown321/dynamite) by unknown321, which is no longer maintained.
+The goal is a finished 1.0 with full world synchronization: see the [roadmap](docs/ROADMAP.md).
 
 > [!WARNING]
-> You MUST roll back your game to the previous version before installing, see [related issue](https://github.com/unknown321/dynamite/issues/136).
+> Not playable on the current game version yet. The June 2026 game update (1.0.15.4) broke the mod, and the port is
+> in progress ([#4](https://github.com/FrozenGuy7/frozeniron/issues/4),
+> [#7](https://github.com/FrozenGuy7/frozeniron/issues/7)). Until the first frozeniron release, the last dynamite
+> release ([v0.6.0](https://github.com/unknown321/dynamite/releases/tag/v0.6.0)) works only on a game rolled back to
+> 1.0.15.3.
 
-[Download](https://github.com/unknown321/dynamite/releases/latest)
+[Releases](https://github.com/FrozenGuy7/frozeniron/releases) ·
+[Issues](https://github.com/FrozenGuy7/frozeniron/issues) ·
+[Roadmap](docs/ROADMAP.md) ·
+[Changelog](CHANGELOG.md)
 
-Things won't work like you expect them to; please make sure to read user documentation. Expect bugs.
+Things won't work like you expect them to; please make sure to read the user documentation. Expect bugs.
 
 https://github.com/user-attachments/assets/e82c43c7-eace-4084-b1fd-c4fb8ef3abe2
 
@@ -24,17 +31,16 @@ https://github.com/user-attachments/assets/e82c43c7-eace-4084-b1fd-c4fb8ef3abe2
 
 ### Documentation
 
-[Making of](./docs/MAKING_OF.md)
+- [User documentation](./webui/docs/docs.md) (shipped with the installer)
+- [Build from source](./docs/BUILD.md)
+- [Contributing](./CONTRIBUTING.md)
+- [Making of dynamite](./docs/MAKING_OF.md), by unknown321
 
-[User documentation](./webui/docs/docs.md) (shipped with executable)
-
-[Build from source](./docs/BUILD.md)
-
-### Support the project
+### Support dynamite's author
 
 <a href="https://boosty.to/unknown321/donate" target="_blank">Boosty</a>
 
-### Gameplay
+### Gameplay (dynamite)
 
 <a href="https://www.youtube.com/watch?v=dja6IPYZ_p4">Mission 5 OVER THE FENCE (41:06)</a>
 
@@ -47,3 +53,9 @@ https://github.com/user-attachments/assets/e82c43c7-eace-4084-b1fd-c4fb8ef3abe2
 ### Press
 
 [PC Gamer](https://www.pcgamer.com/games/action/after-10-years-theres-a-functioning-metal-gear-solid-5-co-op-mod-so-you-and-a-friend-can-be-played-like-a-damn-fiddle-together/)
+(about dynamite)
+
+### License
+
+GPLv3 with the Commons Clause, inherited from dynamite (see [LICENSE](LICENSE)): you can use, change and share it,
+with the source, but not sell it.

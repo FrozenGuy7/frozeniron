@@ -54,5 +54,7 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
   DLL log). Both now show `git describe` output such as `v0.6.0-13-gbdb8b38`, and the exact tag for a release.
 - The update check compared versions as strings, so `v0.10.0` would have counted as older than `v0.9.0`. It now
   compares version numbers and picks the newest release tag.
+- A second installer instance no longer opens the web UI in the browser. It binds the web UI port before the health
+  check starts, so when the port is taken it prints the error and exits instead of polling the first instance.
 
 [Unreleased]: https://github.com/FrozenGuy7/frozeniron/compare/v0.6.0...HEAD

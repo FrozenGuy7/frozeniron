@@ -1,3 +1,30 @@
+-- frozeniron: the DLL registers the Dynamite table. When the DLL is missing or has turned itself off (unknown game
+-- version, failed check, config error), the modded scripts would stop at their first Dynamite call. Stub the table
+-- so they run as single-player instead. Functions not listed here do nothing and return nil.
+if Dynamite == nil then
+	local function no()
+		return false
+	end
+	local function noop() end
+	Dynamite = setmetatable({
+		Disabled = true,
+		IsHost = no,
+		IsClient = no,
+		IsSynchronized = no,
+		IsNearestEnemyThreadRunning = no,
+		-- the local player's weapon, read the way the unmodded scripts read it
+		GetEquipIDInSlot = function(playerIndex, slot)
+			if playerIndex == 0 then
+				return vars.weapons[slot]
+			end
+		end,
+	}, {
+		__index = function()
+			return noop
+		end,
+	})
+end
+
 local e = {}
 local i = Fox.StrCode32
 local t = type

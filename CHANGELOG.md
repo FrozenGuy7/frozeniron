@@ -23,8 +23,15 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - Ghidra scripts in `tools/ghidra`: name the mod's functions and patch sites in either game version, and analyze
   `mgsvtpp.exe` headless without running out of memory.
 - Contribution guide, changelog, issue and pull request templates.
+- The mission scripts keep working without the DLL: when it is missing or has turned itself off, `Tpp.lua` puts in a
+  `Dynamite` table whose functions report "no co-op session", so the game plays as single-player. CI tests the stub
+  against every `Dynamite` function the scripts call.
 
 ### Changed
+
+- The hook checks every patch site before it changes anything, and only then installs its hooks and writes the
+  patches. Besides the PE timestamp it compares a hash of the exe's PE headers, so a rebuilt or repacked exe with the
+  same timestamp counts as unknown.
 
 - Renamed to frozeniron: installer binaries (`frozeniron-windows-amd64.exe`, `frozeniron-linux-amd64`), web UI,
   log banner, and the update check and links, which now point at this repository. The settings folder (`dynamite/`),
@@ -54,6 +61,9 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
   DLL log). Both now show `git describe` output such as `v0.6.0-13-gbdb8b38`, and the exact tag for a release.
 - The update check compared versions as strings, so `v0.10.0` would have counted as older than `v0.9.0`. It now
   compares version numbers and picks the newest release tag.
+- The game no longer exits when the hook can't start. A config error, a patch site that doesn't match, a hook that
+  can't be installed or a master server URL that's too long now turns co-op off with one message, undoes what was
+  already changed, and lets the game run. Before, a failed patch left the patches before it applied.
 - A second installer instance no longer opens the web UI in the browser. It binds the web UI port before the health
   check starts, so when the port is taken it prints the error and exits instead of polling the first instance.
 

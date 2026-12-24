@@ -253,7 +253,7 @@ namespace Dynamite {
         };
     }
 
-    bool Dynamite::PatchMasterServerURL(const std::string &url) {
+    bool Dynamite::MasterServerURLPatch(const std::string &url, Patch *out, std::string *error) {
         // a better approach would be changing string address in tpp::net::LoginUtility::Update
         // that will allow longer addresses
         // lets keep it simple for now
@@ -262,7 +262,8 @@ namespace Dynamite {
         // constant begins: 64 bytes in 1.0.15.3 and 56 in 1.0.15.4, terminating zero included.
         const size_t maxLength = gameVersion == GameVersion::V1_0_15_4 ? 55 : 63;
         if (url.length() > maxLength) {
-            spdlog::error("master server url is {} characters long, game version {} has room for {}", url.length(), GameVersionName(gameVersion), maxLength);
+            *error = fmt::format(
+                "The master server URL is {} characters long; game version {} has room for {}.", url.length(), GameVersionName(gameVersion), maxLength);
             return false;
         }
         // clang-format off
@@ -279,13 +280,13 @@ namespace Dynamite {
         }
         patch.push_back(0);
 
-        auto p = Patch{
+        *out = Patch{
             .address = ByVersion(0x142218770, 0x142218708),
             .expected = expected,
             .patch = patch,
             .description = "override master server url",
         };
 
-        return p.Apply();
+        return true;
     }
 }

@@ -1,13 +1,12 @@
 #include "DynamiteHook.h"
 #include "HookMacros.h"
-#include "Messagebox.h"
 #include "dynamite.h"
 #include "mgsvtpp_func_typedefs.h"
 
 #include <spdlog/spdlog.h>
 
 namespace Dynamite {
-    void Dynamite::CreateDebugHooks() const {
+    bool Dynamite::CreateDebugHooks() const {
         spdlog::info("{}", __PRETTY_FUNCTION__);
 
         if (cfg.debug.foxBlock) {
@@ -224,12 +223,15 @@ namespace Dynamite {
         }
 
         spdlog::info("{} done", __PRETTY_FUNCTION__);
+        return true;
     }
 
-    void Dynamite::CreateHooks() const {
+    bool Dynamite::CreateHooks() const {
         spdlog::info("{}", __PRETTY_FUNCTION__);
 
-        CreateDebugHooks();
+        if (!CreateDebugHooks()) {
+            return false;
+        }
 
         CREATE_HOOK(luaL_openlibs)
         ENABLEHOOK(luaL_openlibs)
@@ -372,24 +374,8 @@ namespace Dynamite {
         // CREATE_HOOK(TppGmPlayerImplAnonymous_namespaceCamouflageControllerImplInitialize)
         // ENABLEHOOK(TppGmPlayerImplAnonymous_namespaceCamouflageControllerImplInitialize)
 
-        for (auto p : GetPatches()) {
-            if (!p.Apply()) {
-                std::stringstream msg;
-                msg << "Failed to apply patch: " << p.description << " (" << p.address << ").";
-                spdlog::error(msg.str());
-                ShowMessageBox(msg.str().c_str(), "frozeniron error", MB_ICONERROR);
-                exit(1);
-            }
-        }
-
-        if (!PatchMasterServerURL(cfg.MasterServerURL)) {
-            auto msg = "Failed to patch master server url.";
-            spdlog::error(msg);
-            ShowMessageBox(msg, "frozeniron error", MB_ICONERROR);
-            exit(1);
-        }
-
         spdlog::info("{}, done", __PRETTY_FUNCTION__);
+        return true;
     }
 
 }

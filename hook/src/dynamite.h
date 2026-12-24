@@ -25,7 +25,7 @@ namespace Dynamite {
     static const std::string logName = "dynamite";
     inline std::map<std::string, uint64_t> addressSet;
 
-    // Supported game executables, identified by PE header timestamp.
+    // Supported game executables, identified by PE header timestamp and a hash of the PE headers.
     enum class GameVersion {
         Unknown,
         V1_0_15_3, // before June 2026 Steam update
@@ -51,11 +51,18 @@ namespace Dynamite {
 
         void RebaseAddresses();
 
-        void CreateHooks() const;
+        bool CreateHooks() const;
 
-        void CreateDebugHooks() const;
+        bool CreateDebugHooks() const;
 
-        void ReadConfig();
+        bool ReadConfig();
+
+        // Checks every patch site, then installs hooks and writes patches. Turns co-op off and undoes its changes
+        // when a step fails.
+        bool Install();
+
+        // Logs the reason, tells the player once and leaves the game running without co-op.
+        void Disable(const std::string &reason);
 
         void SetFuncPtrs();
 
@@ -65,7 +72,7 @@ namespace Dynamite {
 
         static std::vector<Patch> GetPatches();
 
-        static bool PatchMasterServerURL(const std::string &url);
+        static bool MasterServerURLPatch(const std::string &url, Patch *out, std::string *error);
 
         DynamiteSyncImpl dynamiteSyncImpl;
 
@@ -75,7 +82,12 @@ namespace Dynamite {
 
         std::map<uint32_t, std::string> messageDict;
         std::map<uint64_t, std::string> pathDict;
+
+        bool disabled = false;
+
       private:
+        bool InsideImage(uintptr_t address, size_t size) const;
+
         static constexpr uint64_t BaseAddr = 0x140000000;
         uint64_t RealBaseAddr = 0;
         HMODULE thisModule{nullptr};

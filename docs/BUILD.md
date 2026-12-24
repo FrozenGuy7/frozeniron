@@ -69,7 +69,7 @@ CI runs these on every pull request; run them before pushing:
 
 ```shell
 pacman -S --needed mingw-w64-ucrt-x86_64-lua51   # once, from an MSYS2 shell
-./scripts/check-lua.sh                           # Lua 5.1 syntax check of every script in moddata/
+./scripts/check-lua.sh                           # Lua 5.1 syntax check of moddata/, then the Dynamite stub test
 CGO_ENABLED=0 go vet ./...                       # after a build: needs the generated embedded files
 CGO_ENABLED=0 go test ./...
 ```

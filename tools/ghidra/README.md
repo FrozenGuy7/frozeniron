@@ -34,6 +34,8 @@ creates the functions it needs:
 In the GUI, run it from the Script Manager (category frozeniron) and pick `hook\src`. It prints how many functions it
 named and patch sites it labeled, and a `PROBLEM:` line for each address outside the program or patch whose bytes
 don't match. Results on the current tables: 1.0.15.3, 332 functions (202 used, 130 commented out) and 26 patch
-sites; 1.0.15.4, 202 functions and 26 patch sites; no mismatches.
+sites; 1.0.15.4, 201 functions and 26 patch sites; no mismatches. On 1.0.15.4 one `PROBLEM:` line is expected:
+`CommandPost2ImplGetMaxCpCount` is commented out in that table because its 1.0.15.3 address already pointed at
+padding, so no function can be created there. Auto-analysis of 1.0.15.4 took about 80 minutes.
 
 For checking a ported address table without Ghidra, see [tools/addressport](../addressport/README.md).

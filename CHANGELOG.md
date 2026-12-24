@@ -34,5 +34,7 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 
 - Line endings: every file is checked out with LF on every OS, so Windows builds pack the same Lua scripts as
   Linux builds.
+- A second installer instance no longer opens the web UI in the browser. It binds the web UI port before the health
+  check starts, so when the port is taken it prints the error and exits instead of polling the first instance.
 
 [Unreleased]: https://github.com/FrozenGuy7/frozeniron/compare/v0.6.0...HEAD

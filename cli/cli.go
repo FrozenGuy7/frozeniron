@@ -11,6 +11,7 @@ import (
 	"frozeniron/webui"
 	"frozeniron/webui/handlers"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"time"
@@ -78,6 +79,21 @@ func Run() {
 
 	if installNow {
 		conf.Dynamite.SkipConfig = true
+	}
+
+	// Bind the Web UI port before anything else starts. A second instance
+	// fails here and exits, so its health check never polls the first
+	// instance's /healthcheck and opens the browser.
+	var uiListener net.Listener
+	if !installNow {
+		uiListener, err = webui.Listen(conf.Dynamite.UIAddress)
+		if err != nil {
+			slog.Error("Web UI cannot listen", "address", conf.Dynamite.UIAddress, "error", err.Error())
+			slog.Error("Press Enter to exit.")
+			var a []byte
+			_, _ = fmt.Scanln(&a)
+			os.Exit(1)
+		}
 	}
 
 	slog.Info("Checking for updates")
@@ -191,7 +207,7 @@ func Run() {
 		select {}
 	} else {
 		slog.Info("Starting Web UI", "address", conf.Dynamite.UIAddress)
-		webui.Run(conf.Dynamite.UIAddress, &conf)
+		webui.Run(uiListener, &conf)
 		slog.Info("Web UI stopped")
 	}
 }

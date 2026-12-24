@@ -8,20 +8,30 @@ import (
 	"frozeniron/webui/handlers"
 	"frozeniron/webui/static"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 )
 
-func Run(address string, conf *config.Config) {
-	var err error
+// Listen binds the Web UI address. It returns the error instead of exiting,
+// so the caller can refuse to start anything else (such as a health check
+// that opens the browser) when the port is already taken by another instance.
+func Listen(address string) (net.Listener, error) {
 	if address == "" {
 		address = "127.0.0.1:8070"
 	}
 
+	return net.Listen("tcp", address)
+}
+
+// Run serves the Web UI on a listener returned by Listen.
+func Run(ln net.Listener, conf *config.Config) {
+	var err error
+
 	handlers.Init()
 
 	mux := http.NewServeMux()
-	srv := &http.Server{Addr: address, Handler: mux}
+	srv := &http.Server{Handler: mux}
 	handlers.Server = srv
 	handlers.Config = conf
 	handlers.Version = util.GetVersion()
@@ -40,7 +50,7 @@ func Run(address string, conf *config.Config) {
 		return
 	})
 
-	if err = srv.ListenAndServe(); err != nil {
+	if err = srv.Serve(ln); err != nil {
 		if !errors.Is(err, http.ErrServerClosed) {
 			slog.Error("Web UI", "error", err.Error())
 			slog.Error("Press Enter to exit.")

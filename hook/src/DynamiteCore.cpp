@@ -12,15 +12,7 @@
 #include <spdlog/spdlog.h>
 
 namespace Dynamite {
-    DynamiteCore::DynamiteCore() {
-        if (!std::filesystem::exists(missionsFilename)) {
-            missionsCompleted = 0;
-        } else {
-            std::ifstream missionsFile(missionsFilename);
-            missionsFile >> missionsCompleted;
-            missionsFile.close();
-        }
-    }
+    DynamiteCore::DynamiteCore() = default;
 
     void DynamiteCore::WithConfig(Config *c) { cfg = c; }
 
@@ -504,16 +496,6 @@ namespace Dynamite {
     void DynamiteCore::SetEmblemCreated(const bool v) { emblemCreated = v; }
 
     bool DynamiteCore::GetEmblemCreated() const { return emblemCreated; }
-
-    void DynamiteCore::MissionComplete() {
-        missionsCompleted++;
-        std::ofstream missionFile;
-        missionFile.open(missionsFilename);
-        missionFile << missionsCompleted;
-        missionFile.close();
-    }
-
-    uint32_t DynamiteCore::GetMissionsCompleted() const { return missionsCompleted; }
 
     unsigned short DynamiteCore::GetActiveEquipmentID(const uint32_t playerID) {
         if (hookState.equipControllerImpl == nullptr) {

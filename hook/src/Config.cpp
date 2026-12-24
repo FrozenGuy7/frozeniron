@@ -128,8 +128,6 @@ bool Config::Read(ConfigValidateResult *r) {
         }
     }
 
-    this->donated = ini.get("Dynamite").get("Donated") == "true";
-
     auto dbg = ini.has("Debug");
     if (dbg) {
         auto fb = ini.get("Debug").get("FoxBlock");
@@ -181,8 +179,6 @@ void Config::Log() {
     for (const auto &steamID : this->blacklist) {
         spdlog::info("Blacklist entry: {0:d}", steamID);
     }
-
-    spdlog::info("Donated: {}", this->donated);
 
     spdlog::info("debug.FoxBlock: {}", this->debug.foxBlock);
     spdlog::info("debug.FoxBlockProcess: {}", this->debug.foxBlockProcess);

@@ -40,8 +40,6 @@ namespace Dynamite {
         bool GetSessionConnected() const;
         void SetEmblemCreated(bool v);
         bool GetEmblemCreated() const;
-        void MissionComplete();
-        uint32_t GetMissionsCompleted() const;
         static unsigned short GetActiveEquipmentID(uint32_t playerID);
         static unsigned short GetEquipIDInSlot(uint32_t playerID, uint32_t slotID, uint32_t index);
         void BossQuietSetNextActionTask(uint32_t param_1, BossQuietActionTask *actionTask, BossQuietNextActionTaskActionCondition actionType) const;
@@ -55,8 +53,6 @@ namespace Dynamite {
         unsigned int defensePlayerID = 15;
         Config *cfg = nullptr;
         std::jthread nearestPlayerThread;
-        uint32_t missionsCompleted = 0;
-        std::filesystem::path missionsFilename = std::filesystem::path("dynamite") / std::filesystem::path("missions.txt");
     };
 }
 

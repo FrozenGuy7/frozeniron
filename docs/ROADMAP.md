@@ -148,7 +148,6 @@ Free roam in Afghanistan and Africa (#58), then side ops. Mother Base co-op is a
 - Automatic reconnect after a drop; a clear session status in game.
 - Partner HUD: an off-screen indicator for the partner marker.
 - Crash reporter: a minidump plus logs from both sides, zipped for an issue report.
-- Decide what to do with the donation popup (it points to upstream's Boosty).
 
 ## Phase 6: release 1.0
 

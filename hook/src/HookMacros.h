@@ -23,12 +23,13 @@ namespace Dynamite {
 //original function is at the <name> function ptr (just like createptr)
 //while the hook/detour is at <name>Hook function pointer.
 //TODO: rethink, could iterate over a map if I have a lookup of name to detour function (name##Hook)
+// On failure both macros log and return false from the calling function, which turns co-op off.
 #define CREATE_HOOK(name)\
     MH_STATUS name##CreateStatus = MH_CreateHook((LPVOID*)addressSet[#name], name##Hook, (LPVOID*)&name); \
     if (name##CreateStatus != MH_OK) {                                                                    \
-        spdlog::error("create hook fail {}: {}", STRING(name), STRING(name##CreateStatus));               \
-        exit(1);                     \
-    }                    \
+        spdlog::error("create hook fail {}: {}", STRING(name), MH_StatusToString(name##CreateStatus));    \
+        return false;                                                                                     \
+    }
 
 
 /* Example use:
@@ -43,9 +44,10 @@ if (lua_newstateCreateStatus != MH_OK) {
 
 
 #define ENABLEHOOK(name)\
-    MH_STATUS name##EnableStatus = MH_EnableHook((LPVOID*)addressSet[#name]);\
-    if (name##EnableStatus != MH_OK) {\
-    } else {\
+    MH_STATUS name##EnableStatus = MH_EnableHook((LPVOID*)addressSet[#name]);                             \
+    if (name##EnableStatus != MH_OK) {                                                                    \
+        spdlog::error("enable hook fail {}: {}", STRING(name), MH_StatusToString(name##EnableStatus));    \
+        return false;                                                                                     \
     }
 
 /*

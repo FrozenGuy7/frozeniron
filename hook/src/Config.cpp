@@ -1,6 +1,7 @@
 #include "Config.h"
 #include "mini/ini.h"
 #include "spdlog/spdlog.h"
+#include <charconv>
 #include <ranges>
 
 // important keys

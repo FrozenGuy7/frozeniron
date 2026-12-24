@@ -1,6 +1,7 @@
 #include "dynamite.h"
 #include "windows.h"
 #include <algorithm>
+#include <csignal>
 #include <eh.h>
 #include <exception>
 #include <filesystem>

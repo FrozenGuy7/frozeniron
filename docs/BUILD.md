@@ -62,3 +62,14 @@ From Git Bash or MSYS2, in the repository root:
 It builds `dinput8.dll`, runs `go generate`, and writes `frozeniron-windows-amd64.exe` and `frozeniron-linux-amd64` to
 the repository root (`SKIP_LINUX=1` skips the Linux one). If MSYS2 isn't in `C:\msys64`, set `MSYS2_ROOT`; if Go isn't
 on `PATH` or in `%LOCALAPPDATA%\Programs\go`, set `GO_BIN_DIR`. CI runs the same script.
+
+### Checks
+
+CI runs these on every pull request; run them before pushing:
+
+```shell
+pacman -S --needed mingw-w64-ucrt-x86_64-lua51   # once, from an MSYS2 shell
+./scripts/check-lua.sh                           # Lua 5.1 syntax check of every script in moddata/
+CGO_ENABLED=0 go vet ./...                       # after a build: needs the generated embedded files
+CGO_ENABLED=0 go test ./...
+```

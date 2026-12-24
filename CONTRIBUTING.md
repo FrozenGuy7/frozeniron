@@ -111,9 +111,10 @@ what happened. When something goes wrong, collect `<game folder>/dynamite/dynami
 ## Code style
 
 - C++: `clang-format` with [hook/.clang-format](hook/.clang-format).
-- Go: `gofmt`, and `go vet ./...` stays clean.
+- Go: `gofmt`, and `go vet ./...` and `go test ./...` stay clean.
 - Lua: the mission scripts are modified copies of the game's own scripts. Keep each change against the original small
-  and in one place, and don't reformat lines you didn't change.
+  and in one place, and don't reformat lines you didn't change. `scripts/check-lua.sh` must pass (see
+  [docs/BUILD.md](docs/BUILD.md#checks)).
 - [.editorconfig](.editorconfig) sets line endings and indentation; [.gitattributes](.gitattributes) keeps every file
   LF on every OS.
 

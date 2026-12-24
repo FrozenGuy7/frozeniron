@@ -85,15 +85,20 @@ func Run() {
 	// fails here and exits, so its health check never polls the first
 	// instance's /healthcheck and opens the browser.
 	var uiListener net.Listener
+	// where the Web UI really listens: Listen may pick another port for this session, which is not saved
+	uiAddress := conf.Dynamite.UIAddress
 	if !installNow {
 		uiListener, err = webui.Listen(conf.Dynamite.UIAddress)
 		if err != nil {
 			slog.Error("Web UI cannot listen", "address", conf.Dynamite.UIAddress, "error", err.Error())
+			slog.Error("Another program uses this address, probably a frozeniron installer that is already running. " +
+				"Close it, or set UIAddress under [Dynamite] in dynamite/dynamite.ini to another address.")
 			slog.Error("Press Enter to exit.")
 			var a []byte
 			_, _ = fmt.Scanln(&a)
 			os.Exit(1)
 		}
+		uiAddress = uiListener.Addr().String()
 	}
 
 	slog.Info("Checking for updates")
@@ -175,9 +180,9 @@ func Run() {
 		}
 
 		cl := http.DefaultClient
-		u := "http://" + c.Dynamite.UIAddress
+		u := "http://" + uiAddress
 		if !c.Dynamite.DocsRead {
-			u = "http://" + c.Dynamite.UIAddress + "/docs"
+			u = "http://" + uiAddress + "/docs"
 		}
 	HSLoop:
 		for {
@@ -207,7 +212,7 @@ func Run() {
 		handlers.StartInstallChan <- true
 		select {}
 	} else {
-		slog.Info("Starting Web UI", "address", conf.Dynamite.UIAddress)
+		slog.Info("Starting Web UI", "address", uiAddress)
 		webui.Run(uiListener, &conf)
 		slog.Info("Web UI stopped")
 	}

@@ -1,11 +1,13 @@
 package masterserver
 
 import (
-	"github.com/unknown321/fuse/playerresource"
-	"github.com/unknown321/fuse/sessionmanager"
+	"frozeniron/util"
 	"log/slog"
+	"net"
 
+	"github.com/unknown321/fuse/playerresource"
 	"github.com/unknown321/fuse/server"
+	"github.com/unknown321/fuse/sessionmanager"
 )
 
 const DefaultClientAddress = "http://127.0.0.1:6667/tppstm/gate"
@@ -17,6 +19,20 @@ const dsnURI = "./dynamite/dynamite.dat"
 
 func Run() {
 	slog.Info("Starting master server")
+
+	// fuse only logs a failed listen and the game then can't connect; check the port first and say why. The DLL has
+	// this address built in, so there is no other port to fall back to.
+	ln, err := net.Listen("tcp", listenAddress)
+	if err != nil {
+		slog.Error("Local master server cannot listen, co-op won't connect", "address", listenAddress, "error", err.Error())
+		if util.IsPortReserved(err) {
+			slog.Error(util.ReservedPortHelp)
+		} else {
+			slog.Error("Another program uses this port, probably a frozeniron installer that is already running. Close it and start the installer again.")
+		}
+		return
+	}
+	_ = ln.Close()
 
 	bonus := sessionmanager.SignupBonus{
 		GMP: 25_000_000,

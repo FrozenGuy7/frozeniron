@@ -14,7 +14,6 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 
 	"github.com/unknown321/datfpk/fpk"
@@ -376,26 +375,13 @@ func replaceFiles(outdir string) error {
 			slog.Info("added", "file", add.FileName, "fpk", f.Source.NameInQar, "source dat", f.Source.SourceQar)
 		}
 
-		// TODO less loops?
-	Start:
-		for i, e := range sourceFpk.Entries {
-			for k, d := range f.Delete {
-				if e.FilePath.Data == d {
-					sourceFpk.Entries = slices.Delete(sourceFpk.Entries, i, i+1)
-					f.Delete = slices.Delete(f.Delete, k, k+1)
-					slog.Info("deleted", "name", d, "fpk", f.Source.NameInQar)
-					goto Start
-				}
-			}
+		var missing []string
+		sourceFpk.Entries, missing = deleteEntries(sourceFpk.Entries, f.Delete)
+		if len(missing) != 0 {
+			return fmt.Errorf("failed to delete from %s: %s", f.Source, strings.Join(missing, ","))
 		}
-
-		if len(f.Delete) != 0 {
-			ff := ""
-			for _, v := range f.Delete {
-				ff += v + ","
-			}
-			ff = strings.TrimSuffix(ff, ",")
-			return fmt.Errorf("failed to delete from %s: %s", f.Source, ff)
+		for _, d := range f.Delete {
+			slog.Info("deleted", "name", d, "fpk", f.Source.NameInQar)
 		}
 
 		outPath := filepath.Join(outdir, f.Source.NameInQar)
@@ -418,6 +404,36 @@ func replaceFiles(outdir string) error {
 	}
 
 	return nil
+}
+
+// deleteEntries returns entries without the first entry for each name in names, and the names it didn't find, in
+// order. It modifies neither slice: names comes from moddata.ReplaceInFPK, which the next install in the same installer
+// session reads again. (Deleting from it in place emptied the list, so a second install failed with "failed to
+// delete from ...: ".)
+func deleteEntries(entries []fpk.Entry, names []string) ([]fpk.Entry, []string) {
+	pending := make(map[string]bool, len(names))
+	for _, n := range names {
+		pending[n] = true
+	}
+
+	kept := make([]fpk.Entry, 0, len(entries))
+	for _, e := range entries {
+		if pending[e.FilePath.Data] {
+			delete(pending, e.FilePath.Data)
+			continue
+		}
+		kept = append(kept, e)
+	}
+
+	var missing []string
+	for _, n := range names {
+		if pending[n] {
+			missing = append(missing, n)
+			delete(pending, n)
+		}
+	}
+
+	return kept, missing
 }
 
 func addToQar(outdir string) error {

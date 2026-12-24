@@ -100,6 +100,13 @@ two-player session before merging; if that can't happen yet, the issue gets `nee
 In the pull request, say which game version you tested on, which roles (host, client or both), which missions, and
 what happened. When something goes wrong, collect `<game folder>/dynamite/dynamite.log.txt` from both players.
 
+The game exits at startup when another copy is already running. For testing on one PC, give each copy an instance
+id: set `DYNAMITE_INSTANCE` (letters, digits, `-` and `_`, up to 16) in its environment, or put the id on the first
+line of `<game folder>/dynamite/instance.txt`. The hook then renames that copy's single-instance mutex, so the second
+copy keeps running. Copies in one game folder share `dynamite.log.txt` and `instance.txt`, so give each copy its own
+folder. To connect to each other, the copies most likely need different Steam accounts. Without an id, nothing
+changes.
+
 ## Reverse engineering rules
 
 - Never commit or upload game files: executables, `00.dat` and other archives, extracted vanilla scripts, or Ghidra

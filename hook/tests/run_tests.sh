@@ -15,6 +15,9 @@ flags="-std=c++20 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I $src 
 $CXX $flags "$here/message_validation_test.cpp" -o "$out/mv"
 "$out/mv"
 
+$CXX $flags "$here/instance_name_test.cpp" -o "$out/inst"
+"$out/inst"
+
 $CXX $flags "$here/packet_window_test.cpp" -o "$out/pw"
 "$out/pw"
 

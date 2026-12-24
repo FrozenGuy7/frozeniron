@@ -20,6 +20,8 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - Native Windows build without Docker: `scripts/build-windows.sh`.
 - CI build on every push and pull request; tagged builds create a draft GitHub release.
 - CI checks the Lua syntax of every mod script (`scripts/check-lua.sh`) and runs the Go tests.
+- Ghidra scripts in `tools/ghidra`: name the mod's functions and patch sites in either game version, and analyze
+  `mgsvtpp.exe` headless without running out of memory.
 - Contribution guide, changelog, issue and pull request templates.
 
 ### Changed

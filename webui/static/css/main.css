@@ -251,3 +251,10 @@ a.no-visited:visited {
     color: rgb(0,0,238);!important;
     text-decoration: none;
 }
+
+.notice {
+    background: #fff8e1;
+    border-left: 4px solid #ffb300;
+    padding: 10px 14px;
+    margin-top: 20px;
+}

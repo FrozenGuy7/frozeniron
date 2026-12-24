@@ -49,6 +49,9 @@ Follow this guide: <a href="https://www.youtube.com/watch?v=SvePtu07XVY" target=
 - Connection to Steam network
 - At least 1GB free space on system partition and game location drive
 - A friend to play with
+- On both PCs, a save that has finished Missions 1 and 2 (PHANTOM LIMBS and DIAMOND DOGS). On a brand-new save the
+  players can't connect; finish those two missions alone first. The game shows a reminder when a co-op mission starts
+  on such a save.
 
 It is also heavily recommended to have 100% save to access all working missions.
 

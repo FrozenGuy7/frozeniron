@@ -29,6 +29,9 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 
 ### Changed
 
+- Co-op needs a save that has finished Missions 1 and 2; on a brand-new save the players can't connect. The web UI and
+  the docs now say so, and a co-op mission started on such a save shows a reminder in the game's log.
+
 - The hook checks every patch site before it changes anything, and only then installs its hooks and writes the
   patches. Besides the PE timestamp it compares a hash of the exe's PE headers, so a rebuilt or repacked exe with the
   same timestamp counts as unknown.

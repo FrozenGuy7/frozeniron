@@ -1,0 +1,86 @@
+name: build
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # versions come from git tags (Go build stamp, hook/GenerateVersion.cmake)
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit # keep Go from setup-go on PATH
+          install: >-
+            git
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: go vet
+        run: CGO_ENABLED=0 go vet ./...
+
+      - name: build
+        run: MSYS2_ROOT= ./scripts/build-windows.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamite-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            dynamite-windows-amd64.exe
+            dynamite-linux-amd64
+            hook/cmake-build-release-docker-mingw15/dinput8.dll
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dynamite-${{ github.sha }}
+          path: dist
+
+      - name: create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          files=(dynamite-windows-amd64.exe dynamite-linux-amd64)
+          sha256sum "${files[@]}" > SHA256SUMS
+          # Release notes: the CHANGELOG section for this version.
+          awk -v v="${TAG#v}" 'index($0, "## [" v "]") == 1 {f = 1; next} /^## \[/ {f = 0} f' ../CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md." > notes.md
+          gh release create "$TAG" "${files[@]}" SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "$TAG" --notes-file notes.md

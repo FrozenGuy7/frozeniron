@@ -1,0 +1,25 @@
+Changelog
+===
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+Versions up to 0.6.0 were released as dynamite by unknown321; see
+[dynamite's releases](https://github.com/unknown321/dynamite/releases).
+
+## [Unreleased]
+
+### Added
+
+- Roadmap to 1.0 in `docs/ROADMAP.md`.
+- Native Windows build without Docker: `scripts/build-windows.sh`.
+- CI build on every push and pull request; tagged builds create a draft GitHub release.
+- Contribution guide, changelog, issue and pull request templates.
+
+### Fixed
+
+- Line endings: every file is checked out with LF on every OS, so Windows builds pack the same Lua scripts as
+  Linux builds.
+
+[Unreleased]: https://github.com/FrozenGuy7/frozeniron/compare/v0.6.0...HEAD

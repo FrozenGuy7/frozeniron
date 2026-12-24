@@ -1,0 +1,43 @@
+root = true
+
+[*]
+end_of_line = lf
+
+[*.{cpp,h,fbs}]
+charset = utf-8
+indent_style = space
+indent_size = 4
+max_line_length = 160
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.go]
+charset = utf-8
+indent_style = tab
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[{Makefile,*.mk}]
+indent_style = tab
+
+[*.{yml,yaml,sh}]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Mission scripts and other moddata are modified copies of the game's own files.
+# No whitespace or final-newline cleanup: keep diffs against vanilla minimal.
+[*.lua]
+indent_style = tab
+
+# Upstream files kept byte-for-byte (see .gitattributes).
+[{misc/damage_by_id.txt,moddata/outsidescripts/LIP.lua}]
+end_of_line = unset
+
+# Generated code.
+[hook/src/DynamiteSyncImpl/DynamiteSyncSchema_generated.h]
+indent_size = unset
+max_line_length = unset
+trim_trailing_whitespace = unset

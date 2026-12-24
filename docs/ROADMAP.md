@@ -32,7 +32,8 @@ file refer to [dynamite's tracker](https://github.com/unknown321/dynamite/issues
   unknown321.
 - **Broken on the live game.** Steam pushed `mgsvtpp.exe` 1.0.15.4 and a new `master/0/00.dat` on 2026-06-09.
   Two things break:
-  - The hook hardcodes 333 function addresses (`hook/src/mgsvtpp_addresses_1_0_15_3_en.h`), 25 byte patches
+  - The hook hardcodes 202 function addresses, plus 130 commented-out ones
+    (`hook/src/mgsvtpp_addresses_1_0_15_3_en.h`), 25 byte patches
     (`hook/src/dynamitePatches.cpp`) and the master server URL string address, all for 1.0.15.3.
   - The installer accepts exactly one `00.dat` MD5 (`2779dcc7...`), so fresh installs fail with
     "00.dat is not valid" (#136, #137, #138, #140, #141). The only workaround today is downgrading through a Steam depot.

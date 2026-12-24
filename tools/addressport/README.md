@@ -41,3 +41,25 @@ python3 sites.py    sites.json fnmap.json patch_new.json                        
 - All 25 code patches found with full instruction context; 21 have byte-identical expected bytes,
   4 differ only in instruction encoding (`xor al,al`, `sete al`, `mov rbx,rcx`).
 - Master server URL string moved from `0x142218770` to `0x142218708`.
+
+### Independent check
+
+`crosscheck.py` re-checks a ported table without sharing code with the scripts above: it uses objdump
+(MSYS2 `mingw-w64-ucrt-x86_64-binutils`) instead of capstone and needs no file names or intermediate JSON.
+
+```
+python3 crosscheck.py OLD.exe NEW.exe ../../hook/src/mgsvtpp_addresses_1_0_15_3_en.h \
+    ../../hook/src/mgsvtpp_addresses_1_0_15_4_en.h --patches ../../hook/src/dynamitePatches.cpp
+```
+
+Each function is compared on its normalized body, its position in the original layout against its
+neighbours, its direct caller count and its pointer count in the data sections (vtables). Each patch
+site is checked for the expected bytes in both builds and for the instructions that follow. It exits
+non-zero if anything needs a look.
+
+Result for 1.0.15.4: all 201 functions pass (186 identical bodies, 198 at ≥ 0.90; the other 3 are
+obfuscated in one build and pass on layout, callers and references) and all 26 patch sites pass.
+
+It also showed that the master server URL can't be as long as the old 69-character limit: the free
+space after the game's string ends at a 16-byte constant, 64 bytes in 1.0.15.3 and 56 in 1.0.15.4.
+The limit is now 63 or 55 characters, by version.

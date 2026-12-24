@@ -55,7 +55,8 @@ func vendorExists() bool {
 var stock00 = map[string]string{
 	"2779dcc79b7b700ed70b3900344cc164": "1.0.15.3",
 	"e02aae5c3ce0df1437f8c783b31f4175": "1.0.15.3 (build 6239679)",
-	// June 2026 update: only foxpatch.dat guid and one ui texture pack differ, mod scripts are unaffected
+	// June 2026 update: only /foxpatch.dat differs inside 00.dat, and the other archives the installer reads
+	// (01.dat, chunk1-4.dat) are unchanged, so the mod's scripts are unaffected
 	"b28bedbc7b0a66f43caff81d2ecd96df": "1.0.15.4",
 }
 
@@ -108,7 +109,7 @@ func copyFile(src, dst string) error {
 func backupVendor() error {
 	if _, err := os.Stat(filepath.Dir(plain00)); err != nil {
 		wd, _ := os.Getwd()
-		return fmt.Errorf("%s not found in %s. Put dynamite executable into the game directory (the one with mgsvtpp.exe) and run it from there", filepath.Dir(plain00), wd)
+		return fmt.Errorf("%s not found in %s. Put the frozeniron installer into the game directory (the one with mgsvtpp.exe) and run it from there", filepath.Dir(plain00), wd)
 	}
 
 	// 00.dat is unmodified (fresh install, game update or Steam file verification): it becomes the new vendor copy,

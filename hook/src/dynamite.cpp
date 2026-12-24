@@ -142,9 +142,9 @@ namespace Dynamite {
             addressSet = mgsvtpp_adresses_1_0_15_4_en;
             break;
         default:
-            ShowMessageBox("Unsupported game version, dynamite is disabled.\n"
+            ShowMessageBox("Unsupported game version, frozeniron is disabled.\n"
                            "Supported versions: 1.0.15.3, 1.0.15.4 (Steam, regular version).",
-                "Dynamite error",
+                "frozeniron error",
                 MB_ICONERROR);
             return;
         }

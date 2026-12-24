@@ -20,8 +20,9 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - Native Windows build without Docker: `scripts/build-windows.sh`.
 - CI build on every push and pull request; tagged builds create a draft GitHub release.
 - CI checks the Lua syntax of every mod script (`scripts/check-lua.sh`) and runs the Go tests.
-- Ghidra scripts in `tools/ghidra`: name the mod's functions and patch sites in either game version, and analyze
-  `mgsvtpp.exe` headless without running out of memory.
+- Ghidra scripts in `tools/ghidra`: name the mod's functions and patch sites in either game version, analyze
+  `mgsvtpp.exe` headless without running out of memory, and pack an analyzed program to put both versions in one
+  project for Version Tracking.
 - Contribution guide, changelog, issue and pull request templates.
 - For testing on one PC: with an instance id (`DYNAMITE_INSTANCE` or `dynamite/instance.txt`), a second copy of the
   game keeps running instead of exiting at startup. Without an id nothing changes. From JustSomeSir's fork, with a

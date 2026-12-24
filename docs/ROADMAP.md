@@ -5,8 +5,8 @@ Plan for taking dynamite from upstream v0.6.0 (unmaintained) to a finished co-op
 synchronization. Written 2026-12-23 against upstream commit `a701147`.
 
 Tasks are tracked as [issues](https://github.com/FrozenGuy7/frozeniron/issues), with one
-[milestone](https://github.com/FrozenGuy7/frozeniron/milestones) per phase. Issue numbers written as `#NNN` in this
-file refer to [dynamite's tracker](https://github.com/unknown321/dynamite/issues), not this repository's.
+[milestone](https://github.com/FrozenGuy7/frozeniron/milestones) per phase. Issue numbers refer to this
+repository. Issues carried over from dynamite's tracker are labeled `upstream` and name the issue they came from.
 
 <!-- TOC -->
 * [Where things stand](#where-things-stand)
@@ -26,7 +26,7 @@ file refer to [dynamite's tracker](https://github.com/unknown321/dynamite/issues
 
 ## Where things stand
 
-- **Upstream:** last release v0.6.0 (2025-10-31). The README now says the project is no longer maintained (issue #126).
+- **Upstream:** last release v0.6.0 (2025-10-31). The README now says the project is no longer maintained (upstream issue 126).
 - **License:** GPLv3 with the Commons Clause. A fork can modify and redistribute, but must keep the license and
   Commons Clause notice, publish its source, and must not sell the mod or paid services built on it. Keep credit to
   unknown321.
@@ -36,7 +36,7 @@ file refer to [dynamite's tracker](https://github.com/unknown321/dynamite/issues
     (`hook/src/mgsvtpp_addresses_1_0_15_3_en.h`), 25 byte patches
     (`hook/src/dynamitePatches.cpp`) and the master server URL string address, all for 1.0.15.3.
   - The installer accepts exactly one `00.dat` MD5 (`2779dcc7...`), so fresh installs fail with
-    "00.dat is not valid" (#136, #137, #138, #140, #141). The only workaround today is downgrading through a Steam depot.
+    "00.dat is not valid" (upstream issues 136, 137, 138, 140 and 141). The only workaround today is downgrading through a Steam depot.
 - **Builds:** the Docker build and a native Windows build both work (`scripts/build-windows.sh`, MSYS2 UCRT64
   GCC 16 + CMake + Ninja, Go ≥ 1.24.5). CI is in `.github/workflows/build.yml`.
 
@@ -55,7 +55,7 @@ Known weak spots in the side channel, which every sync feature below depends on:
 - No reliability: one unacknowledged UDP datagram per message, and anything that arrives out of order is dropped.
 - 1 KB message cap with no fragmentation, so large svar arrays (per-soldier tables) cannot be sent.
 - Handlers run on the network receive thread and call game functions directly. The nearest-player thread also
-  calls game functions off the main thread. Both are likely sources of random crashes (for example #62).
+  calls game functions off the main thread. Both are likely sources of random crashes (for example upstream issue 62).
 - Shared state (`syncStatus`, `incomingBossQuietDamage`) is read and written from several threads without locking.
 - No handshake: mod version, game build and mission are never compared between peers.
 - Two players are hardcoded (member index 0/1).
@@ -83,7 +83,7 @@ Goal: v0.7.0, matching v0.6.0 features on 1.0.15.4.
 | 0.4 | Version guard: at startup, identify the exe (PE timestamp + hash). If it is unknown, show "unsupported game version, co-op disabled" and install no hooks, instead of crashing or exiting.                                                                                                       |
 | 0.5 | Signature scanning: generate an AOB signature for every function and patch site (Ghidra script), resolve them at startup, cache results keyed by exe hash. Keep the static tables as a fallback.                                                                                                     |
 | 0.6 | Rebase Lua: extract vanilla Lua from both `00.dat` versions, diff vanilla against vanilla, then three-way merge the mod changes. The installer gets a table of known `00.dat` checksums, each mapped to its script set.                                                                               |
-| 0.7 | Installer bugs: second instance not exiting (#102), repeated reinstall (#76), Steam account detection (#92), brand-new save warning (#108), browser not opening (#127), port in use (#133). Point the update check at the fork's releases.                                                          |
+| 0.7 | Installer bugs: second instance not exiting (#60), repeated reinstall (#48), Steam account detection (#55), brand-new save warning (#62), browser not opening (#74), port in use (upstream issue 133). Point the update check at the fork's releases.                                                          |
 
 Done when: Mission 5 can be played start to finish as host and as client on 1.0.15.4, and the installer works on a
 freshly verified game.
@@ -110,19 +110,19 @@ Framework first: a replicated entity registry keyed by GameObject ID (type range
 serializers, a priority/bandwidth scheduler (near players and recently changed first), client-side interpolation
 and correction, and client-to-host request RPCs.
 
-Then each system, in order of gameplay impact. Issue numbers are upstream's.
+Then each system, in order of gameplay impact.
 
 | #    | System           | Scope                                                                                                                                                                                                                       |
 |------|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 2.1  | Soldiers         | Position/rotation correction (#112), appearance/fova (#113), life state (sleep/faint/dead), being carried, CP alert phase and radio, revenge loadouts (#36), commanders stuck at spawn (#40), stun arm (#99).               |
-| 2.2  | Players          | Avatar visible in non-FOB maps (#109, #59), carry animation (#29), hiding in toilets/dumpsters (#31), walker gear (#116, #130, #21), weapon pickup (#87), loadout drops (#45), intel scan warp (#54), delivery points (#63), fultoning a partner fails the mission. |
-| 2.3  | Mission state    | Main and secondary objectives (#117, #115, #118), outpost captured (#98), prisoners and kids (#95), Code Talker (#15), interrogations (#25, #83), checkpoint restart (infinite loading).                                    |
-| 2.4  | Vehicles         | A second vehicle instance per player (same root cause as the player rendering fix), driver and passenger seats, position authority (#35, #47, #42, #19, #128), enemy convoys.                                               |
-| 2.5  | Gimmicks         | Call the game's existing (unused) gimmick sync. Lights and generators (#79), container fulton (#94), destructibles, doors.                                                                                                  |
-| 2.6  | Environment      | Weather and time of day (#69), artillery and support strikes, sandstorms.                                                                                                                                                  |
+| 2.1  | Soldiers         | Position/rotation correction (#64), appearance/fova (#65), life state (sleep/faint/dead), being carried, CP alert phase and radio, revenge loadouts (#34), commanders stuck at spawn (#36), stun arm (#59).               |
+| 2.2  | Players          | Avatar visible in non-FOB maps (#63, #45), carry animation (#31), hiding in toilets/dumpsters (#32), walker gear (#67, #77, #29), weapon pickup (#53), loadout drops (#40), intel scan warp (#42), delivery points (#46), fultoning a partner fails the mission. |
+| 2.3  | Mission state    | Main and secondary objectives (#68, #66, #69), outpost captured (#58), prisoners and kids (#57), Code Talker (#26), interrogations (#30, #51), checkpoint restart (infinite loading).                                    |
+| 2.4  | Vehicles         | A second vehicle instance per player (same root cause as the player rendering fix), driver and passenger seats, position authority (#33, #41, #38, #28, #75), enemy convoys.                                               |
+| 2.5  | Gimmicks         | Call the game's existing (unused) gimmick sync. Lights and generators (#50), container fulton (#56), destructibles, doors.                                                                                                  |
+| 2.6  | Environment      | Weather and time of day (#47), artillery and support strikes, sandstorms.                                                                                                                                                  |
 | 2.7  | Animals          | Positions and states; harden the existing crash workaround.                                                                                                                                                                 |
-| 2.8  | Bosses           | Finish Quiet (#122). Skulls (#55, #41), Sahelanthropus, the Man on Fire.                                                                                                                       |
-| 2.9  | Buddies, support | D-Horse position, D-Dog (#90), Quiet, D-Walker visible to the partner (#43); support helicopter and supply drops visible.                                                                                               |
+| 2.8  | Bosses           | Finish Quiet (#71). Skulls (#43, #37), Sahelanthropus, the Man on Fire.                                                                                                                       |
+| 2.9  | Buddies, support | D-Horse position, D-Dog (#54), Quiet, D-Walker visible to the partner (#39); support helicopter and supply drops visible.                                                                                               |
 
 Done, per system: the desync detector stays clean for that system across the test missions listed for it.
 
@@ -134,17 +134,17 @@ Done, per system: the desync detector stays clean for that system across the tes
 - Enable the variant missions (Extreme, Subsistence, Total Stealth: 33, 34, 36, 37, 39, 40, 42, 44, 47, 48, 49, 50).
   They reuse the base mission scripts, so this is mostly flags and failure conditions.
 - Evaluate the heavily scripted ones (Prologue, 2, 22, 46). They may stay single-player.
-- Fix the per-mission crashes from the tracker (#16, #78, #103, #124, #3).
+- Fix the per-mission crashes from the tracker (#27, #49, #61, #73, #24).
 
 Done when: every enabled mission can be finished by both players, with no known crash.
 
 ## Phase 4: free roam and side ops
 
-Free roam in Afghanistan and Africa (#58), then side ops. Mother Base co-op is a stretch goal.
+Free roam in Afghanistan and Africa (#44), then side ops. Mother Base co-op is a stretch goal.
 
 ## Phase 5: player experience
 
-- Join through a Steam invite or the friends list (#123) instead of the Master+Up key sequence and manual SteamID.
+- Join through a Steam invite or the friends list (#72) instead of the Master+Up key sequence and manual SteamID.
 - Automatic reconnect after a drop; a clear session status in game.
 - Partner HUD: an off-screen indicator for the partner marker.
 - Crash reporter: a minidump plus logs from both sides, zipped for an issue report.

@@ -46,5 +46,9 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - The installer found Steam accounts only under `C:\Program Files (x86)\Steam`. It now also looks in the Steam
   directory the game is installed in, where the registry says Steam is, and the usual Linux, Steam Deck and Flatpak
   directories.
+- Builds from an untagged commit showed a release number they weren't (`v0.6.1` in the installer, `v0.6.0` in the
+  DLL log). Both now show `git describe` output such as `v0.6.0-13-gbdb8b38`, and the exact tag for a release.
+- The update check compared versions as strings, so `v0.10.0` would have counted as older than `v0.9.0`. It now
+  compares version numbers and picks the newest release tag.
 
 [Unreleased]: https://github.com/FrozenGuy7/frozeniron/compare/v0.6.0...HEAD

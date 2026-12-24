@@ -44,9 +44,11 @@ export CGO_ENABLED=0
 GOOS= GOARCH= go generate -v -x
 
 echo "==> building installer"
-GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="-w -s" -o frozeniron-windows-amd64.exe .
+# shown in the web UI and logs, see util/version.go
+LDFLAGS="-w -s -X frozeniron/util.describe=$(git describe --tags --dirty --always)"
+GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="$LDFLAGS" -o frozeniron-windows-amd64.exe .
 if [ "${SKIP_LINUX:-0}" != "1" ]; then
-    GOOS=linux GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="-w -s" -o frozeniron-linux-amd64 .
+    GOOS=linux GOARCH=amd64 go build -trimpath -buildvcs=true -ldflags="$LDFLAGS" -o frozeniron-linux-amd64 .
 fi
 
 echo "==> done"

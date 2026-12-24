@@ -52,7 +52,7 @@ func GetVersion() Version {
 	commit := ""
 	commitDate := ""
 	dirty := false
-	tag := ""
+	var tag string
 
 	for _, k := range bf.Settings {
 		switch k.Key {
@@ -66,7 +66,7 @@ func GetVersion() Version {
 		}
 	}
 
-	tag = strings.Split(bf.Main.Version, "-")[0]
+	tag = versionTag(describe, bf.Main.Version, commit, dirty)
 
 	return Version{
 		Commit: commit,

@@ -50,6 +50,9 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 
 - Line endings: every file is checked out with LF on every OS, so Windows builds pack the same Lua scripts as
   Linux builds.
+- Installing a second time without restarting the installer failed with `failed to delete from ...s10020_area02.fpkd: `.
+  The first install deleted from the built-in list of files to remove and left it empty; the list is no longer
+  changed.
 - On Linux, when `xdg-open` can't open the web UI (as on a Steam Deck), the installer tries `gio`,
   `sensible-browser`, `x-www-browser` and Steam's own browser, and otherwise says which address to open.
 - A custom master server URL longer than the game's string has room for overwrote the data after it. The web UI now

@@ -43,5 +43,8 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
   Linux builds.
 - A custom master server URL longer than the game's string has room for overwrote the data after it. The web UI now
   refuses URLs over 55 characters, and the hook checks the limit for the running game version.
+- The installer found Steam accounts only under `C:\Program Files (x86)\Steam`. It now also looks in the Steam
+  directory the game is installed in, where the registry says Steam is, and the usual Linux, Steam Deck and Flatpak
+  directories.
 
 [Unreleased]: https://github.com/FrozenGuy7/frozeniron/compare/v0.6.0...HEAD

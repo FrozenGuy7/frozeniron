@@ -86,9 +86,10 @@ public class ImportDynamiteSymbols extends GhidraScript {
             boolean commented = m.group(1) != null;
             String name = m.group(2);
             Address addr = toAddr(Long.parseUnsignedLong(m.group(3), 16));
+            String unused = commented ? " (commented out in the table, unused by the mod)" : "";
 
             if (!currentProgram.getMemory().contains(addr)) {
-                problems.add(name + " at " + addr + ": address is outside the program");
+                problems.add(name + " at " + addr + ": address is outside the program" + unused);
                 counts[2]++;
                 continue;
             }
@@ -99,7 +100,7 @@ public class ImportDynamiteSymbols extends GhidraScript {
                 f = createFunction(addr, null);
             }
             if (f == null) {
-                problems.add(name + " at " + addr + ": no function there and one couldn't be created; labeled only");
+                problems.add(name + " at " + addr + ": no function there and one couldn't be created; labeled only" + unused);
                 label(addr, name, true);
                 counts[2]++;
                 continue;

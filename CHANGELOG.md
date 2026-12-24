@@ -84,6 +84,8 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
   DLL log). Both now show `git describe` output such as `v0.6.0-13-gbdb8b38`, and the exact tag for a release.
 - The update check compared versions as strings, so `v0.10.0` would have counted as older than `v0.9.0`. It now
   compares version numbers and picks the newest release tag.
+- Enemies switched targets back and forth when both players were about as close to soldiers. They now keep their
+  target unless the other player is more than 5 m closer. From illegalcheese84's fork, with a unit test.
 - The game no longer exits when the hook can't start. A config error, a patch site that doesn't match, a hook that
   can't be installed or a master server URL that's too long now turns co-op off with one message, undoes what was
   already changed, and lets the game run. Before, a failed patch left the patches before it applied.

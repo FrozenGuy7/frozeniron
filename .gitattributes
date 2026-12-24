@@ -1,0 +1,17 @@
+# Same bytes on every OS: LF in the repository and in every checkout.
+# Lua scripts and other moddata are packed into the game as-is, and Git on
+# Windows (including the CI runner) converts to CRLF by default, which also
+# breaks the bash build scripts.
+* text=auto eol=lf
+
+# Committed with CRLF upstream; kept byte-for-byte.
+misc/damage_by_id.txt -text
+moddata/outsidescripts/LIP.lua -text
+
+*.png binary
+*.mtar binary
+*.fpk binary
+*.fpkd binary
+*.dat binary
+*.exe binary
+*.dll binary

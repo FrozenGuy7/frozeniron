@@ -1,0 +1,91 @@
+name: Bug report
+description: Something doesn't work, desyncs, or crashes the game.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check the [open issues](https://github.com/FrozenGuy7/frozeniron/issues) first.
+        Logs from **both** players help most: `<game folder>/dynamite/dynamite.log.txt`.
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: Shown at the top of the installer's web UI, and on the second line of the log.
+      placeholder: v0.7.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: game-version
+    attributes:
+      label: Game version
+      description: Right-click mgsvtpp.exe, Properties, Details, File version.
+      options:
+        - 1.0.15.4 (current Steam)
+        - 1.0.15.3 (downgraded)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role when it happened
+      options:
+        - Host
+        - Client
+        - Both players saw it
+        - Not in a session (installer, menus)
+    validations:
+      required: true
+
+  - type: input
+    id: mission
+    attributes:
+      label: Mission
+      placeholder: "Mission 5: Over the Fence"
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - Crash or freeze
+        - Desync (players see different things)
+        - Connection or session problem
+        - Installer or web UI
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Host starts Mission 5 from the ACC
+        2. Client connects
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Drag and drop `dynamite.log.txt` from both players, plus crash dumps if there are any.
+
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other mods installed
+      placeholder: None

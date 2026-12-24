@@ -43,3 +43,22 @@ go build .
 ```
 
 Consult Makefile for more options.
+
+### Native Windows build (MSYS2)
+
+No Docker needed. Install [MSYS2](https://www.msys2.org/) and [Go](https://go.dev/dl/) (version from `go.mod` or
+newer), then add the UCRT64 toolchain from an MSYS2 shell:
+
+```shell
+pacman -S --needed git mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+```
+
+From Git Bash or MSYS2, in the repository root:
+
+```shell
+./scripts/build-windows.sh
+```
+
+It builds `dinput8.dll`, runs `go generate`, and writes `dynamite-windows-amd64.exe` and `dynamite-linux-amd64` to
+the repository root (`SKIP_LINUX=1` skips the Linux one). If MSYS2 isn't in `C:\msys64`, set `MSYS2_ROOT`; if Go isn't
+on `PATH` or in `%LOCALAPPDATA%\Programs\go`, set `GO_BIN_DIR`. CI runs the same script.

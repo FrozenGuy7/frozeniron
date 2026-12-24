@@ -111,6 +111,10 @@ type Dynamite struct {
 	DocsRead             bool
 }
 
+// MaxMasterServerURLLength is the longest master server URL the hook can write into the game: the game's own URL
+// string has room for 55 characters in 1.0.15.4 (63 in 1.0.15.3).
+const MaxMasterServerURLLength = 55
+
 type MasterServer struct {
 	URL string
 }

@@ -12,6 +12,10 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 
 ### Added
 
+- Game version 1.0.15.4 (the June 2026 update): the hook detects the game version at startup and uses the matching
+  addresses, and shows an error instead of crashing on an unknown version. Port by bimmylarter, checked independently
+  with `tools/addressport/crosscheck.py`. Not yet tested in-game.
+- The installer accepts the 1.0.15.4 `00.dat`, and replaces a `00.dat.vendor` left over from an older game version.
 - Roadmap to 1.0 in `docs/ROADMAP.md`.
 - Native Windows build without Docker: `scripts/build-windows.sh`.
 - CI build on every push and pull request; tagged builds create a draft GitHub release.
@@ -35,5 +39,7 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 
 - Line endings: every file is checked out with LF on every OS, so Windows builds pack the same Lua scripts as
   Linux builds.
+- A custom master server URL longer than the game's string has room for overwrote the data after it. The web UI now
+  refuses URLs over 55 characters, and the hook checks the limit for the running game version.
 
 [Unreleased]: https://github.com/FrozenGuy7/frozeniron/compare/v0.6.0...HEAD

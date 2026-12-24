@@ -15,6 +15,9 @@ flags="-std=c++20 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I $src 
 $CXX $flags "$here/message_validation_test.cpp" -o "$out/mv"
 "$out/mv"
 
+$CXX $flags "$here/packet_window_test.cpp" -o "$out/pw"
+"$out/pw"
+
 # Mutants: break the validator in ways a real regression could, expect the test to fail.
 mutants=0; killed=0
 for m in \

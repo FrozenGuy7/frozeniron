@@ -30,6 +30,8 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - The in-game donation popup shown every 3 missions, with the mission counter that timed it (`dynamite/missions.txt`
   is no longer written; an existing one can be deleted).
 - The installer's Donate page, its menu link and the footer's donation badge. The footer credits dynamite instead.
+- The unused `patch` package, an early approach that patched `mgsvtpp.exe` on disk. Its notes on code caves and on
+  patches that break the game stay in git history (commit `3b06136`).
 
 ### Fixed
 

@@ -10,6 +10,9 @@ endif
 CACHE=/tmp
 CACHE=$$(pwd)/cache
 
+# shown in the web UI and logs, see util/version.go
+VERSION := $(shell git describe --tags --dirty --always)
+
 IMAGE=golang:1.24.5
 DOCKER=docker run -t --rm \
 		-u $$(id -u):$$(id -g) \
@@ -43,7 +46,7 @@ gen:
 build: gen
 	$(DOCKER) go build -trimpath \
 				-buildvcs=true \
-				-ldflags="-w -s" \
+				-ldflags="-w -s -X frozeniron/util.describe=$(VERSION)" \
 				-o $(NAME)
 
 hook/cmake-build-release-docker-mingw15/dinput8.dll:

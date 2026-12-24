@@ -93,7 +93,6 @@ int main() {
         Finish(b, Message_SendBossQuietSetActionTask, CreateSendBossQuietSetActionTaskDirect(b, 1, &v));
     });
     Check("SendBossQuietDamage", true, [](auto &b) { Finish(b, Message_SendBossQuietDamage, CreateSendBossQuietDamage(b, 1, 2, 3, 4, 5)); });
-    Check("BodyPosition", true, [&](auto &b) { Finish(b, Message_BodyPosition, CreateBodyPosition(b, 9, &pos, 0.5f)); });
 
     // --- malformed packets a handler would have crashed on or read past the end of ---
     Check("type NONE", false, [](auto &b) { b.Finish(CreateMessageWrapper(b, 1, Message_NONE, 0)); });
@@ -101,7 +100,6 @@ int main() {
     Check("SyncVar type, body missing", false, [](auto &b) { b.Finish(CreateMessageWrapper(b, 1, Message_SyncVar, 0)); });
     Check("AddFixedUserMarker without pos", false, [](auto &b) { Finish(b, Message_AddFixedUserMarker, CreateAddFixedUserMarker(b, nullptr)); });
     Check("AddFollowUserMarker without pos", false, [](auto &b) { Finish(b, Message_AddFollowUserMarker, CreateAddFollowUserMarker(b, nullptr, 5)); });
-    Check("BodyPosition without pos", false, [](auto &b) { Finish(b, Message_BodyPosition, CreateBodyPosition(b, 9, nullptr)); });
     Check("RequestVar without name", false, [](auto &b) { Finish(b, Message_RequestVar, CreateRequestVarDirect(b, "svars", nullptr)); });
     Check("RequestVar without category", false, [](auto &b) { Finish(b, Message_RequestVar, CreateRequestVarDirect(b, nullptr, "foo")); });
     Check("SyncVar without name", false, [](auto &b) {

@@ -107,9 +107,6 @@ namespace Dynamite {
         case Message_AddFollowUserMarker:
             return w->msg_as_AddFollowUserMarker()->pos() == nullptr ? "AddFollowUserMarker: pos missing" : nullptr;
 
-        case Message_BodyPosition:
-            return w->msg_as_BodyPosition()->pos() == nullptr ? "BodyPosition: pos missing" : nullptr;
-
         case Message_RequestVar: {
             const auto m = w->msg_as_RequestVar();
             if (m->category() == nullptr || m->name() == nullptr) {

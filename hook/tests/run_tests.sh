@@ -20,7 +20,7 @@ mutants=0; killed=0
 for m in \
     's|return "message body missing";|return nullptr;|' \
     's|v->size() >= need|v->size() >= 1|g' \
-    's|return w->msg_as_BodyPosition()->pos() == nullptr ? "BodyPosition: pos missing" : nullptr;|return nullptr;|' \
+    's|return w->msg_as_AddFixedUserMarker()->pos() == nullptr ? "AddFixedUserMarker: pos missing" : nullptr;|return nullptr;|' \
     's|> UINT32_MAX|> UINT64_MAX|' \
     's|if (m->category() == nullptr \|\| m->name() == nullptr) {|if (m->category() == nullptr) {|g'
 do

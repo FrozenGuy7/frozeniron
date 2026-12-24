@@ -2510,6 +2510,9 @@ function e.OnMessage(l, a, i, o, t, n, r)
 end
 function e.Update()
 	e.UpdateDeliveryWarp()
+	if Dynamite ~= nil and Dynamite.UpdateNearestEnemy ~= nil then
+		Dynamite.UpdateNearestEnemy()
+	end
 end
 local c = {
 	[TppDefine.WEATHER.SUNNY] = 0,

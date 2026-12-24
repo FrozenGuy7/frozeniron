@@ -14,32 +14,6 @@ float calculateDistance(const Vector3 v1, const Vector3 v2) {
     return std::sqrt(dx * dx + dy * dy + dz * dz);
 }
 
-// closestSoldierDistance[i] is a distance between player i and the closest soldier
-// current target is kept unless another player is closer by more than margin,
-// otherwise enemies keep switching targets every update when players are at similar distances
-int selectTargetPlayer(const std::vector<float> &closestSoldierDistance, const int currentTarget, const float margin) {
-    if (closestSoldierDistance.empty()) {
-        return 0;
-    }
-
-    int nearest = 0;
-    for (int i = 1; i < static_cast<int>(closestSoldierDistance.size()); i++) {
-        if (closestSoldierDistance[i] < closestSoldierDistance[nearest]) {
-            nearest = i;
-        }
-    }
-
-    if (currentTarget < 0 || currentTarget >= static_cast<int>(closestSoldierDistance.size())) {
-        return nearest;
-    }
-
-    if (closestSoldierDistance[currentTarget] - closestSoldierDistance[nearest] <= margin) {
-        return currentTarget;
-    }
-
-    return nearest;
-}
-
 // checks if vector is out of the map
 bool positionValid(const Vector3 v) {
     if ((v.x > MAP_MAX_X) || (v.x < -MAP_MAX_X)) {

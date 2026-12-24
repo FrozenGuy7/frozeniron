@@ -21,6 +21,9 @@ $CXX $flags "$here/instance_name_test.cpp" -o "$out/inst"
 $CXX $flags "$here/packet_window_test.cpp" -o "$out/pw"
 "$out/pw"
 
+$CXX $flags "$here/target_selection_test.cpp" -o "$out/ts"
+"$out/ts"
+
 # Mutants: break the validator in ways a real regression could, expect the test to fail.
 mutants=0; killed=0
 for m in \

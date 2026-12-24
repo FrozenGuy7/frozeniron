@@ -62,6 +62,25 @@ jobs:
             frozeniron-linux-amd64
             hook/cmake-build-release-docker-mingw15/dinput8.dll
 
+  hook-tests:
+    # Host-side unit tests for the hook, with ASan and UBSan (not available in MinGW, hence Linux).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: flatbuffers headers
+        # the commit the hook build pins in hook/CMakeLists.txt
+        run: |
+          sha=$(awk '/FetchContent_Declare/ {name = ""} /^ *flatbuffers$/ {name = "fb"} name == "fb" && /GIT_TAG/ {print $2; exit}' hook/CMakeLists.txt)
+          [ -n "$sha" ] || { echo "flatbuffers GIT_TAG not found in hook/CMakeLists.txt"; exit 1; }
+          git init -q "$RUNNER_TEMP/flatbuffers"
+          git -C "$RUNNER_TEMP/flatbuffers" fetch -q --depth 1 https://github.com/google/flatbuffers.git "$sha"
+          git -C "$RUNNER_TEMP/flatbuffers" checkout -q FETCH_HEAD
+          echo "FLATBUFFERS_INCLUDE=$RUNNER_TEMP/flatbuffers/include" >> "$GITHUB_ENV"
+
+      - name: hook unit tests
+        run: ./hook/tests/run_tests.sh
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build

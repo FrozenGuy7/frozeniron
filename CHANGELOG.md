@@ -64,6 +64,10 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - The game no longer exits when the hook can't start. A config error, a patch site that doesn't match, a hook that
   can't be installed or a master server URL that's too long now turns co-op off with one message, undoes what was
   already changed, and lets the game run. Before, a failed patch left the patches before it applied.
+- Packets from the partner are checked before any handler runs. The flatbuffers verifier alone let through missing
+  fields, unknown message types and Quiet payloads shorter than the 176 bytes the handlers copy, which could crash the
+  game or read past the packet; it also checked the whole receive buffer instead of the bytes received. Too-small
+  packets are rejected too. From JustSomeSir's fork, with host-side unit tests (ASan and UBSan) that CI runs on Linux.
 - A second installer instance no longer opens the web UI in the browser. It binds the web UI port before the health
   check starts, so when the port is taken it prints the error and exits instead of polling the first instance.
 

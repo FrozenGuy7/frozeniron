@@ -67,6 +67,11 @@ Versions up to 0.6.0 were released as dynamite by unknown321; see
 - The installer found Steam accounts only under `C:\Program Files (x86)\Steam`. It now also looks in the Steam
   directory the game is installed in, where the registry says Steam is, and the usual Linux, Steam Deck and Flatpak
   directories.
+- Shared enemy markers sometimes went missing: the hook dropped every packet that arrived after a newer one, and
+  markers are sent in bursts over an unreliable channel. It now remembers the last 64 packet numbers, so late packets
+  are still used once while duplicates and very old ones are dropped. Late pings, sight markers and emblems are
+  applied; other late messages are still dropped so they can't overwrite newer state. A client accepted through the
+  blacklist path now starts with fresh receive state, as on the other paths. From illegalcheese84's fork.
 - Builds from an untagged commit showed a release number they weren't (`v0.6.1` in the installer, `v0.6.0` in the
   DLL log). Both now show `git describe` output such as `v0.6.0-13-gbdb8b38`, and the exact tag for a release.
 - The update check compared versions as strings, so `v0.10.0` would have counted as older than `v0.9.0`. It now

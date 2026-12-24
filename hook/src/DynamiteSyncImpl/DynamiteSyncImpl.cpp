@@ -18,6 +18,22 @@
 #include <vector>
 
 namespace Dynamite {
+    namespace {
+        // Idempotent messages which are safe to apply after a newer packet was already processed.
+        // Enemy markers are usually sent in bursts (binoculars), losing them to reordering
+        // leaves enemies unmarked on partner's side.
+        bool AcceptsOutOfOrder(const DynamiteMessage::Message type) {
+            switch (type) {
+            case DynamiteMessage::Message_Ping:
+            case DynamiteMessage::Message_SetSightMarker:
+            case DynamiteMessage::Message_SendEmblem:
+                return true;
+            default:
+                return false;
+            }
+        }
+    }
+
     DynamiteSyncImpl::DynamiteSyncImpl() = default;
 
     DynamiteSyncImpl::~DynamiteSyncImpl() {
@@ -41,7 +57,7 @@ namespace Dynamite {
         spdlog::info("{}", __PRETTY_FUNCTION__);
 
         packetNumber = 0;
-        packetSeen = 0;
+        packetsSeen.Reset();
     }
 
     void DynamiteSyncImpl::Stop() {
@@ -53,7 +69,7 @@ namespace Dynamite {
         spdlog::info("{}, sync thread {}", __PRETTY_FUNCTION__, syncThread.joinable());
 
         packetNumber = 0;
-        packetSeen = 0;
+        packetsSeen.Reset();
 
         steamUDPSocket = nullptr;
         steamUDPAddress = nullptr;
@@ -1243,12 +1259,21 @@ namespace Dynamite {
             return false;
         }
 
-        if (wrapper->packet_num() <= packetSeen) {
-            spdlog::info("{}, incoming packet {}, have {}, ignoring", __PRETTY_FUNCTION__, wrapper->packet_num(), packetSeen);
+        const auto packetNum = wrapper->packet_num();
+        if (!packetsSeen.IsUnseen(packetNum)) {
+            spdlog::info("{}, incoming packet {}, have {}, duplicate or too old, ignoring", __PRETTY_FUNCTION__, packetNum, packetsSeen.Highest());
             return false;
         }
 
-        packetSeen = wrapper->packet_num();
+        const auto outOfOrder = !packetsSeen.IsNewest(packetNum);
+        const auto highest = packetsSeen.Highest();
+        packetsSeen.Mark(packetNum);
+
+        // a late state update must not overwrite a newer one, late events are still worth applying
+        if (outOfOrder && !AcceptsOutOfOrder(wrapper->msg_type())) {
+            spdlog::info("{}, incoming packet {}, have {}, out of order, ignoring", __PRETTY_FUNCTION__, packetNum, highest);
+            return false;
+        }
 
         switch (wrapper->msg_type()) {
         case DynamiteMessage::Message_Ping:

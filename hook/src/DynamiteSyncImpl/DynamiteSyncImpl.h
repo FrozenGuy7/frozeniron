@@ -3,6 +3,7 @@
 
 #include "BossQuietNextActionTaskActionCondition.h"
 #include "DynamiteSyncSchema_generated.h"
+#include "PacketWindow.h"
 #include "Tpp/BossQuietActionCommand.h"
 #include "Tpp/BossQuietActionControllerImplWork.h"
 #include "Tpp/BossQuietActionTask.h"
@@ -91,7 +92,7 @@ namespace Dynamite {
 
         char updateBuffer[1024];
         uint32_t packetNumber = 0;
-        uint32_t packetSeen = 0;
+        PacketWindow packetsSeen;
         std::jthread syncThread;
         std::map<std::string, bool> syncStatus{};
         std::vector<std::string> enemyVars = {
